@@ -20,6 +20,7 @@ from app.services.public_service import (
     STATS_CACHE_TTL_SECONDS,
     get_public_complaint_detail,
     get_public_complaint_list,
+    get_public_dashboard,
     get_public_dashboard_stats,
     get_public_department_stats,
     get_public_map_points,
@@ -37,6 +38,14 @@ router = APIRouter(
 
 def _set_public_cache_header(response: Response, max_age: int) -> None:
     response.headers["Cache-Control"] = f"public, max-age={max_age}"
+
+
+@router.get("/dashboard")
+async def public_dashboard(request: Request, response: Response):
+    reject_unknown_query_params(request, set())
+    data = await get_public_dashboard()
+    _set_public_cache_header(response, STATS_CACHE_TTL_SECONDS)
+    return data
 
 
 @router.get("/stats")

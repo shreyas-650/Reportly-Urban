@@ -47,7 +47,7 @@ export default function AdminOfficersPage() {
     setError(null);
     const [offRes, deptRes] = await Promise.all([
       fetchAdminOfficers(),
-      fetchAdminDepartments(),
+      fetchAdminDepartments({ includeCounts: false }),
     ]);
 
     if (offRes.error) {

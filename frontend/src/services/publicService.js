@@ -281,6 +281,10 @@ async function fetchPublicJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, signal: e
   }
 }
 
+export function fetchPublicDashboard(options = {}) {
+  return fetchPublicJson('/api/public/dashboard', options);
+}
+
 export function fetchPublicStats(options = {}) {
   return fetchPublicJson('/api/public/stats', options);
 }

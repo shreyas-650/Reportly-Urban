@@ -256,7 +256,7 @@ export default function AdminComplaintDetailsPage({ backTo = '/admin/complaints'
 
     const [compRes, deptRes] = await Promise.all([
       fetchAdminComplaintDetails(id),
-      fetchAdminDepartments(),
+      fetchAdminDepartments({ includeCounts: false }),
     ]);
 
     if (compRes.error) {

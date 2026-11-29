@@ -739,6 +739,8 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
       priority,
       image_url,
       completion_image_url,
+      resolution_description,
+      history:complaint_timeline (id, status, stage_title, created_at, public_description),
       sla_deadline,
       created_at,
       updated_at,
@@ -754,7 +756,10 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
       query = query.eq('complaint_number', identifier.trim());
     }
 
-    const { data: complaint, error: queryError } = await query.maybeSingle();
+    const { data: complaint, error: queryError } = await query
+      .order('created_at', { referencedTable: 'history', ascending: true })
+      .order('id', { referencedTable: 'history', ascending: true })
+      .maybeSingle();
 
     if (queryError) {
       const err = new Error(`Failed to load complaint details: ${queryError.message}`);
@@ -814,18 +819,7 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
       }
     }
 
-    // Fetch safe audit history from security-barrier view public_complaint_history
-    // Strictly contains: id, complaint_id, status, stage_title, created_at, public_description. Never exposes actor_id or internal_note.
-    const { data: historyData, error: historyError } = await supabaseClient
-      .from('public_complaint_history')
-      .select('id, complaint_id, status, stage_title, created_at, public_description')
-      .eq('complaint_id', complaint.id)
-      .order('created_at', { ascending: true });
-
-    if (historyError) {
-      console.warn('[complaintService] Timeline history fetch warning:', historyError.message);
-    }
-
+    const { history: historyData, ...details } = complaint;
     const timeline = (historyData || []).map((step, idx) => ({
       id: step.id,
       status: step.status,
@@ -838,7 +832,7 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
 
     return {
       data: {
-        ...complaint,
+        ...details,
         departmentName: complaint.department?.name || 'Unassigned',
         resolution_description: complaint.resolution_description || null,
         imageUrl: signedImageUrl,

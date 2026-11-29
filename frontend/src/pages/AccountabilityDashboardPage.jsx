@@ -14,9 +14,7 @@ import {
 import StatisticsCard from '../components/dashboard/StatisticsCard';
 import Button from '../components/common/Button';
 import {
-  fetchPublicDepartmentStats,
-  fetchPublicStats,
-  fetchPublicWardStats,
+  fetchPublicDashboard,
   formatResolutionDuration,
   formatResolutionRate,
   formatSuppressedValue,
@@ -43,16 +41,12 @@ export default function AccountabilityDashboardPage() {
     setError('');
 
     try {
-      const [statsData, wardData, deptData] = await Promise.all([
-        fetchPublicStats({ signal: controller.signal }),
-        fetchPublicWardStats({ signal: controller.signal }),
-        fetchPublicDepartmentStats({ signal: controller.signal }),
-      ]);
+      const dashboard = await fetchPublicDashboard({ signal: controller.signal });
 
       if (!controller.signal.aborted) {
-        setStats(statsData);
-        setWards(Array.isArray(wardData) ? wardData : []);
-        setDepartments(Array.isArray(deptData) ? deptData : []);
+        setStats(dashboard.stats);
+        setWards(dashboard.wards);
+        setDepartments(dashboard.departments);
       }
     } catch (err) {
       if (err.name === 'AbortError') return;

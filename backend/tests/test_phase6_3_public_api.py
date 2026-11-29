@@ -136,6 +136,19 @@ class Phase63PublicEndpointTests(unittest.TestCase):
         asyncio.run(public_rate_limiter.reset())
 
     @patch("app.services.public_service._call_public_rpc", new_callable=AsyncMock)
+    def test_dashboard_uses_one_rpc_and_caches_only_complete_results(self, mock_rpc):
+        dashboard = {"stats": {"total": 0}, "wards": [], "departments": []}
+        mock_rpc.side_effect = [{"stats": {}}, dashboard]
+        self.assertEqual(self.client.get("/api/public/dashboard").status_code, 503)
+        for _ in range(2):
+            response = self.client.get("/api/public/dashboard")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), dashboard)
+            self.assertEqual(response.headers["Cache-Control"], "public, max-age=600")
+        self.assertEqual(mock_rpc.await_count, 2)
+        mock_rpc.assert_awaited_with("public_accountability_dashboard")
+
+    @patch("app.services.public_service._call_public_rpc", new_callable=AsyncMock)
     def test_all_seven_endpoints_and_cache_isolation(self, mock_rpc):
         def rpc_side_effect(rpc_name, payload=None):
             if rpc_name == "public_dashboard_stats":

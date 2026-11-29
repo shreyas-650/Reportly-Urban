@@ -240,10 +240,9 @@ Additional fine-grained tuning thresholds (rate limits, cooldowns, duplicate det
 
 ### 3. Database Setup (Supabase Migrations)
 
-Run every SQL file inside [`supabase/migrations/`](./supabase/migrations) **in chronological filename order** in the **Supabase SQL Editor**:
+**Fresh Supabase project.** From the repository root, run `python supabase/scripts/build_setup.py`. Open the generated `supabase/setup.generated.sql` in the Supabase SQL Editor and run the whole script once. It assembles the versioned migrations in filename order and preserves their transaction boundaries. If setup stops partway, fix the reported error and resume from the failed migration.
 
-1. `20261123_phase2_init_schema.sql` through `20261212_phase10_citizen_rewards.sql`
-2. `20261213_india_geospatial_bounds.sql` *(adds the `BEFORE INSERT OR UPDATE OF latitude, longitude` India bounds trigger without touching existing rows)*
+**Existing installation.** Apply only outstanding files in [supabase/migrations](./supabase/migrations) in filename order. For installations current through the India bounds migration, apply [the complaint read optimization](./supabase/migrations/20261214_optimize_complaint_reads.sql) before deploying the backend and frontend. The public dashboard now makes one cached aggregate request. Citizen and admin complaint records each load their timeline in the same database request as the complaint.
 
 Corresponding down/rollback scripts for Phases 7.4–10 and the India geospatial trigger are located in [`supabase/rollbacks/`](./supabase/rollbacks) (`*_UNDO.sql`).
 
@@ -351,7 +350,7 @@ This atomically verifies the user in `auth.users` and `public.profiles`, promote
 **Production Topology:** **Vercel** (Frontend) + **Render Free Web Service** (Backend) + **Supabase** (DB/Auth/Storage) + **UptimeRobot** (10-minute keep-alive ping).
 
 ### Step 1: Supabase
-1. Run all SQL migrations from [`supabase/migrations/`](./supabase/migrations) (including `20261213_india_geospatial_bounds.sql`).
+1. Follow [Database Setup](#3-database-setup-supabase-migrations) for your installation.
 2. Go to **Authentication -> URL Configuration**:
    - **Site URL:** `https://reportly.shreyassingh.dev`
    - **Redirect URLs:** `https://reportly.shreyassingh.dev/**` *(and optionally `http://localhost:5173/**` for local development)*

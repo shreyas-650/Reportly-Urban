@@ -58,7 +58,7 @@ export default function AdminComplaintsPage() {
   // Load departments once for filter dropdown
   useEffect(() => {
     async function loadDepts() {
-      const { data } = await fetchAdminDepartments();
+      const { data } = await fetchAdminDepartments({ includeCounts: false });
       if (data) setDepartments(data);
     }
     loadDepts();
