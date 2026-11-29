@@ -79,6 +79,18 @@ export default function Navbar() {
     };
   }, [userDropdownOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen && !userDropdownOpen) return;
+    const dismiss = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        setUserDropdownOpen(false);
+      }
+    };
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, [mobileMenuOpen, userDropdownOpen]);
+
   const handleSignOut = async () => {
     setUserDropdownOpen(false);
     setMobileMenuOpen(false);
@@ -88,7 +100,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <header className="portal-nav sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
@@ -97,19 +109,20 @@ export default function Navbar() {
               <img
                 src="/logo.png"
                 alt="Reportly Urban Logo"
-                className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-102"
+                className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-102"
               />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav aria-label="Main navigation" className="nav-track hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3.5 py-1.5 text-sm font-medium rounded-lg transition-colors ${
+                  aria-current={isActive(link.path) ? "page" : undefined}
+                  className={`px-3.5 py-2 text-sm font-medium rounded-full transition-colors ${
                     isActive(link.path)
-                      ? 'text-blue-600 bg-blue-50/70'
+                      ? 'nav-current'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
@@ -119,7 +132,7 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Action Buttons / Auth State */}
-            <div className="hidden md:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2">
               {isAuthenticated && isOfficer && <NotificationBell role="officer" />}
               {isAuthenticated && isAdmin && <NotificationBell role="admin" />}
               {isAuthenticated ? (
@@ -237,28 +250,26 @@ export default function Navbar() {
               )}
 
               {canReportIssue && (
-                <Link to="/report" onClick={handleReportNavClick}>
-                  <Button variant="primary" size="md" icon={PlusCircle}>
-                    Report an Issue
-                  </Button>
-                </Link>
+                <Button as={Link} to="/report" onClick={handleReportNavClick} variant="primary" size="md" icon={PlusCircle}>
+                  Report an Issue
+                </Button>
               )}
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center md:hidden gap-2">
+            <div className="flex items-center lg:hidden gap-2">
               {canReportIssue && (
-                <Link to="/report" onClick={handleReportNavClick}>
-                  <Button variant="primary" size="sm" icon={PlusCircle}>
-                    Report
-                  </Button>
-                </Link>
+                <Button as={Link} to="/report" onClick={handleReportNavClick} variant="primary" size="sm" icon={PlusCircle}>
+                  Report
+                </Button>
               )}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus:outline-none"
                 aria-label="Toggle Navigation"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -268,11 +279,12 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
+          <div id="mobile-navigation" className="mobile-navigation lg:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={isActive(link.path) ? "page" : undefined}
                 onClick={handleNavClick}
                 className={`block px-3 py-2 text-base font-medium rounded-lg ${
                   isActive(link.path)

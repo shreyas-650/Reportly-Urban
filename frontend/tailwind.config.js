@@ -1,3 +1,9 @@
+const civicBlue = {
+  50: '#eef6fa', 100: '#d8edf4', 200: '#b4dbe6', 300: '#8bc7d6',
+  400: '#5ca8c0', 500: '#367e9b', 600: '#215e79', 700: '#194d67',
+  800: '#193f57', 900: '#15364b', 950: '#102737',
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -8,22 +14,12 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Google Sans"', '"Product Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"Google Sans"', 'sans-serif'],
         display: ['"Google Sans"', 'sans-serif'],
       },
       colors: {
-        civic: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554',
-        }
+        blue: civicBlue,
+        civic: civicBlue,
       }
     },
   },

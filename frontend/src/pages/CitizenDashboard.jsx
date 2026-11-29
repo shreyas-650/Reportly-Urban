@@ -110,7 +110,7 @@ export default function CitizenDashboard() {
       {/* Citizen Profile Banner */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-2xl shadow-sm shadow-blue-500/20">
+          <div className="shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-2xl shadow-sm shadow-blue-500/20">
             {citizenInfo.fullName?.charAt(0)?.toUpperCase() || 'C'}
           </div>
           <div>
@@ -178,7 +178,7 @@ export default function CitizenDashboard() {
         <StatisticsCard
           title="Resolved"
           value={loading ? '...' : stats.resolved}
-          subtitle="Fixed & verified by municipal crew"
+          subtitle="Marked resolved by municipal teams"
           icon={CheckCircle}
           colorScheme="emerald"
         />

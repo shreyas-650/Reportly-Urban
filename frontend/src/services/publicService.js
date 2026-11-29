@@ -281,8 +281,21 @@ async function fetchPublicJson(path, { timeoutMs = DEFAULT_TIMEOUT_MS, signal: e
   }
 }
 
-export function fetchPublicDashboard(options = {}) {
-  return fetchPublicJson('/api/public/dashboard', options);
+export async function fetchPublicDashboard(options = {}) {
+  try {
+    return await fetchPublicJson('/api/public/dashboard', options);
+  } catch (error) {
+    if (![404, 503].includes(error.status) || options.signal?.aborted) throw error;
+  }
+
+  // The API and database can be upgraded separately. Check that the
+  // existing stats endpoint works before requesting both breakdowns.
+  const stats = await fetchPublicStats(options);
+  const [wards, departments] = await Promise.all([
+    fetchPublicWardStats(options),
+    fetchPublicDepartmentStats(options),
+  ]);
+  return { stats, wards, departments };
 }
 
 export function fetchPublicStats(options = {}) {

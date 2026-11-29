@@ -724,7 +724,7 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
       };
     }
 
-    let query = supabaseClient.from('complaints').select(`
+    const columns = `
       id,
       complaint_number,
       citizen_id,
@@ -740,26 +740,38 @@ export async function fetchComplaintDetails({ identifier, supabaseClient = supab
       image_url,
       completion_image_url,
       resolution_description,
-      history:complaint_timeline (id, status, stage_title, created_at, public_description),
       sla_deadline,
       created_at,
       updated_at,
       department:departments (
         name
       )
-    `);
+    `;
+    const timelineColumns = 'id, status, stage_title, created_at, public_description';
+    const key = identifier.trim();
+    const idColumn = UUID_V4_REGEX.test(key) ? 'id' : 'complaint_number';
+    const readComplaint = (projection) => supabaseClient.from('complaints').select(projection).eq(idColumn, key);
 
-    // Prevent PostgREST 22P02 UUID syntax error by checking format
-    if (UUID_V4_REGEX.test(identifier.trim())) {
-      query = query.eq('id', identifier.trim());
-    } else {
-      query = query.eq('complaint_number', identifier.trim());
-    }
-
-    const { data: complaint, error: queryError } = await query
+    let { data: complaint, error: queryError } = await readComplaint(
+      `${columns},history:complaint_timeline(${timelineColumns})`
+    )
       .order('created_at', { referencedTable: 'history', ascending: true })
       .order('id', { referencedTable: 'history', ascending: true })
       .maybeSingle();
+
+    // Earlier installations expose the same citizen-safe timeline through the view.
+    if (queryError?.code === 'PGRST200' && queryError.message?.includes('complaint_timeline')) {
+      ({ data: complaint, error: queryError } = await readComplaint(columns).maybeSingle());
+      if (complaint && !queryError) {
+        const history = await supabaseClient.from('public_complaint_history')
+          .select(timelineColumns)
+          .eq('complaint_id', complaint.id)
+          .order('created_at', { ascending: true })
+          .order('id', { ascending: true });
+        queryError = history.error;
+        complaint = { ...complaint, history: history.data };
+      }
+    }
 
     if (queryError) {
       const err = new Error(`Failed to load complaint details: ${queryError.message}`);

@@ -178,7 +178,7 @@ export default function NotificationBell({
         <div
           role="region"
           aria-label="Notifications list"
-          className="absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"
+          className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:top-auto sm:right-0 mt-2 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"
         >
           <div className="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
             <div className="flex items-center gap-2">

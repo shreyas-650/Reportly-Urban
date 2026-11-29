@@ -563,7 +563,7 @@ describe('Navbar Role Links & AuthContext Tab-Refocus Stability', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/Your City\. Your Voice\./i)).toBeTruthy();
+        expect(screen.getByRole('heading', { name: /Your City\. Your Voice\./i })).toBeTruthy();
       });
 
       expect(screen.queryByRole('button', { name: /^Report$/i })).toBeNull();

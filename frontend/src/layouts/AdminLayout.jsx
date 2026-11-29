@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {
   ShieldAlert,
   LayoutDashboard,
@@ -14,13 +14,17 @@ import {
   ArrowLeft,
   LogOut,
   ExternalLink,
+  Menu,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import PageOutlet from './PageOutlet';
 import NotificationBell from '../components/common/NotificationBell';
 
 export default function AdminLayout() {
   const { citizenInfo, signOut } = useAuth();
   const navigate = useNavigate();
+  const [modulesOpen, setModulesOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
@@ -97,9 +101,9 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="portal-shell admin-shell min-h-screen flex flex-col font-sans">
       {/* Top Municipal Admin Navigation Bar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+      <header className="admin-header bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-xs">
@@ -112,7 +116,7 @@ export default function AdminLayout() {
                   Municipal Admin
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">Urban Grievance Administration & Dispatch</p>
+              <p className="text-[11px] text-slate-400">Municipal operations</p>
             </div>
           </div>
 
@@ -149,13 +153,17 @@ export default function AdminLayout() {
       </header>
 
       {/* Main Admin Body */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col md:flex-row gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-8 w-full flex-1 flex flex-col lg:flex-row gap-8 items-start">
         {/* Sidebar Navigation */}
-        <aside className="w-full md:w-64 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs shrink-0">
-          <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-3 mb-3">
+        <aside className="admin-sidebar w-full lg:w-56 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs shrink-0">
+          <button type="button" className="admin-menu-toggle lg:hidden" onClick={() => setModulesOpen(!modulesOpen)}
+            aria-expanded={modulesOpen} aria-controls="admin-modules">
+            <Menu size={18} />Administration modules<ChevronDown size={16} className="ml-auto" />
+          </button>
+          <div className="hidden lg:block text-xs font-bold uppercase tracking-wider text-slate-500 px-3 mb-3">
             Administration Modules
           </div>
-          <nav className="space-y-1">
+          <nav id="admin-modules" aria-label="Administration modules" className={`${modulesOpen ? 'block' : 'hidden'} lg:block space-y-1`}>
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -163,6 +171,7 @@ export default function AdminLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
+                  onClick={() => setModulesOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
                       isActive
@@ -178,7 +187,7 @@ export default function AdminLayout() {
             })}
           </nav>
 
-          <div className="mt-8 pt-4 border-t border-slate-100">
+          <div className={`${modulesOpen ? 'block' : 'hidden'} lg:block mt-5 pt-4 border-t border-slate-100`}>
             <Link
               to="/"
               className="flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors"
@@ -191,7 +200,7 @@ export default function AdminLayout() {
 
         {/* Content Outlet */}
         <main className="flex-1 w-full min-w-0">
-          <Outlet />
+          <PageOutlet />
         </main>
       </div>
     </div>

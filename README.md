@@ -89,6 +89,8 @@ Reportly Urban enables citizens to report civic infrastructure problems (pothole
 
 ## Features
 
+The public, citizen, officer, and admin views share a responsive glassmorphism theme. Google Sans is served locally under the SIL Open Font License in [the font assets](./frontend/public/fonts/OFL.txt). The homepage city illustration is decorative. Complaint records, status counts, and map markers come from the application's data services.
+
 ### Citizen Portal
 - **Issue Reporting with Photo & Map Pin (`/report`):** Upload civic photographs (EXIF/GPS metadata stripped client-side before upload), pin coordinates on an interactive Mapbox map or auto-detect GPS, and submit safely using RFC 4122 UUID v4 `idempotency_key` protection.
 - **Advisory AI Issue Detection:** Optional Gemini Vision analysis suggests complaint category, title, description, and priority; citizens review and confirm before submitting.

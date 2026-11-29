@@ -65,3 +65,20 @@ it('uses database counts for departments and excludes closed complaints from ove
   expect(query().get('openCases.status')).toBe('in.(submitted,under_review,in_progress)');
   expect(isComplaintOverdue({ status: 'not_confirmed_by_citizen', sla_deadline: '2020-01-01' })).toBe(false);
 });
+
+it('uses the citizen-safe history view when the timeline relationship is missing', async () => {
+  request.mockResolvedValueOnce(Response.json({
+    code: 'PGRST200', message: "Could not find a relationship between complaints and complaint_timeline",
+  }, { status: 400 }));
+  reply([{ id: 'c1', status: 'resolved' }]);
+  reply([{ stage_title: 'Issue Resolved', status: 'resolved' }]);
+  const { data, error } = await fetchComplaintDetails({
+    identifier: 'RU-2026-0001',
+    supabaseClient: { ...supabase, auth: { getSession: async () => ({ data: { session: { user: { id: 'citizen' } } } }) } },
+  });
+  expect(error).toBeNull();
+  expect(data.timeline[0].title).toBe('Issue Resolved');
+  const history = new URL(request.mock.calls[2][0]);
+  expect(history.pathname).toBe('/rest/v1/public_complaint_history');
+  expect(history.searchParams.get('complaint_id')).toBe('eq.c1');
+});

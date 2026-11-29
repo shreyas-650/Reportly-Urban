@@ -21,16 +21,16 @@ export default function ReportIssuePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
       
       {/* Header */}
-      <div className="max-w-3xl mb-8">
+      <div className="workspace-heading mb-6">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-3">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Municipal Citizen Grievance Portal</span>
+          <span>Citizen reporting</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Report a Civic Grievance
+          Report a civic issue
         </h1>
         <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-          Provide accurate details about the problem. Verified submissions are indexed with an SLA clock and assigned to designated ward officers.
+          Add a photo, mark the location, and describe what needs attention. You can track your report after submitting it.
         </p>
       </div>
 

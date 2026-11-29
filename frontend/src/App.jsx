@@ -1,21 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import AccountabilityDashboardPage from './pages/AccountabilityDashboardPage';
-import ReportIssuePage from './pages/ReportIssuePage';
 import ExploreIssuesPage from './pages/ExploreIssuesPage';
 import PublicComplaintDetailsPage from './pages/PublicComplaintDetailsPage';
-import PublicMapPage from './pages/PublicMapPage';
-import IssueDetailsPage from './pages/IssueDetailsPage';
 import CitizenDashboard from './pages/CitizenDashboard';
 import CitizenRewardsPage from './pages/CitizenRewardsPage';
 import AccessDeniedPage from './pages/AccessDeniedPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
 import AdminOverviewPage from './pages/admin/AdminOverviewPage';
-import AdminComplaintsPage from './pages/admin/AdminComplaintsPage';
-import AdminComplaintDetailsPage from './pages/admin/AdminComplaintDetailsPage';
 import AdminDepartmentsPage from './pages/admin/AdminDepartmentsPage';
 import AdminOfficersPage from './pages/admin/AdminOfficersPage';
 import AdminEscalationsPage from './pages/admin/AdminEscalationsPage';
@@ -26,9 +21,16 @@ import AdminAccuracyAppealsPage from './pages/admin/AdminAccuracyAppealsPage';
 import AdminRewardsPage from './pages/admin/AdminRewardsPage';
 import AdminSlaRulesPage from './pages/admin/AdminSlaRulesPage';
 import OfficerNotificationsPage from './pages/officer/OfficerNotificationsPage';
-import OfficerComplaintDetailsPage from './pages/officer/OfficerComplaintDetailsPage';
 import { ComplaintProvider } from './context/ComplaintContext';
 import { AuthProvider } from './context/AuthContext';
+
+// Load the map engine only on routes that use it.
+const ReportIssuePage = lazy(() => import('./pages/ReportIssuePage'));
+const PublicMapPage = lazy(() => import('./pages/PublicMapPage'));
+const IssueDetailsPage = lazy(() => import('./pages/IssueDetailsPage'));
+const AdminComplaintsPage = lazy(() => import('./pages/admin/AdminComplaintsPage'));
+const AdminComplaintDetailsPage = lazy(() => import('./pages/admin/AdminComplaintDetailsPage'));
+const OfficerComplaintDetailsPage = lazy(() => import('./pages/officer/OfficerComplaintDetailsPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
