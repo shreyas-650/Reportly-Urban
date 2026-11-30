@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PlusCircle, Search, ArrowRight, ShieldCheck, CheckCircle2, Clock, MapPin, Users, Award, AlertTriangle, AlertCircle, RefreshCw } from 'lucide-react';
 import Button from '../components/common/Button';
+import ScrollReveal from '../components/common/ScrollReveal';
 import StatisticsCard from '../components/dashboard/StatisticsCard';
 import IssueCategoryCard from '../components/issues/IssueCategoryCard';
 import IssueCard from '../components/issues/IssueCard';
@@ -211,7 +212,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-16 lg:space-y-24 pb-16">
+    <div data-custom-reveals="" className="space-y-16 lg:space-y-24 pb-16">
       
       {/* Hero Section */}
       <section className="relative pt-10 pb-12 lg:py-16 border-b border-slate-200 bg-white">
@@ -261,12 +262,14 @@ export default function HomePage() {
 
           </div>
 
-          <StreetlightWorkflow />
+          <ScrollReveal delay={80} className="w-full max-w-lg justify-self-center">
+            <StreetlightWorkflow />
+          </ScrollReveal>
         </div>
       </section>
 
       {/* Statistics Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12">
+      <ScrollReveal as="section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12">
         {statsLoading && !publicStats ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" aria-busy="true">
             {[...Array(4)].map((_, idx) => (
@@ -346,11 +349,11 @@ export default function HomePage() {
             </div>
           </div>
         )}
-      </section>
+      </ScrollReveal>
 
       {/* How It Works Section */}
       <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
             Simple 3-Step Process
           </span>
@@ -360,11 +363,11 @@ export default function HomePage() {
           <p className="text-sm text-slate-600 mt-2">
             A frictionless workflow designed to bring civic issues from citizen notice to physical resolution.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
+          <ScrollReveal className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-5 border border-blue-100">
               01
             </div>
@@ -372,9 +375,9 @@ export default function HomePage() {
             <p className="text-xs text-slate-600 leading-relaxed">
               Capture a photograph of the road damage, garbage, or water leakage, choose the category and tag your ward location.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
+          <ScrollReveal delay={80} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-5 border border-blue-100">
               02
             </div>
@@ -382,9 +385,9 @@ export default function HomePage() {
             <p className="text-xs text-slate-600 leading-relaxed">
               Receive a tracking complaint ID. View real-time status as the issue is verified, assigned to ward engineers, and remediated.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
+          <ScrollReveal delay={160} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs relative">
             <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-5 border border-blue-100">
               03
             </div>
@@ -392,14 +395,14 @@ export default function HomePage() {
             <p className="text-xs text-slate-600 leading-relaxed">
               Review completion photos uploaded by the municipal team. Confirm the repair, rate the speed, and earn citizen recognition badges.
             </p>
-          </div>
+          </ScrollReveal>
 
         </div>
       </section>
 
       {/* Issue Categories Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
               Municipal Services
@@ -419,21 +422,19 @@ export default function HomePage() {
               File Custom Report <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           )}
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ISSUE_CATEGORIES.map((category) => (
-            <IssueCategoryCard
-              key={category.id}
-              category={category}
-              onClick={handleCategorySelect}
-            />
+          {ISSUE_CATEGORIES.map((category, index) => (
+            <ScrollReveal key={category.id} delay={(index % 3) * 80} className="grid">
+              <IssueCategoryCard category={category} onClick={handleCategorySelect} />
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
       {/* Recent Issues Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ScrollReveal as="section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
@@ -505,10 +506,10 @@ export default function HomePage() {
             ))}
           </div>
         )}
-      </section>
+      </ScrollReveal>
 
       {/* Civic Action Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ScrollReveal as="section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-900 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl space-y-3 text-center md:text-left">
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -535,7 +536,7 @@ export default function HomePage() {
             )}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
     </div>
   );

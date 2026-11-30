@@ -88,7 +88,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-2 sm:top-3 z-40 mx-auto mt-2 sm:mt-3 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl rounded-2xl border border-slate-200 bg-white/95 shadow-[0_5px_24px_-8px_rgba(23,46,61,0.30)] backdrop-blur-md">
+      <header className="navbar-glass sticky top-2 sm:top-3 z-40 mx-auto mt-2 sm:mt-3 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl rounded-2xl border border-slate-200/75 shadow-[0_5px_24px_-8px_rgba(23,46,61,0.30)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
