@@ -40,32 +40,42 @@ function shades(role, family, palette, overrides) {
 }
 
 const backgroundColor = {
-  white: themed('surface', '#ffffff', '#172a35'),
+  white: themed('surface', '#ffffff', '#242424'),
   slate: shades('bg', 'slate', slate, {
-    50: '#101f29', 100: '#213541', 200: '#2e4552', 300: '#405965',
+    50: '#191919', 100: '#2d2d2d', 200: '#383838', 300: '#484848',
+    400: '#686868', 500: '#707070', 600: '#555555', 700: '#434343',
+    800: '#353535', 900: '#202020', 950: '#151515',
   }),
 };
 const textColor = {
   slate: shades('text', 'slate', slate, {
-    400: '#a3b6c0', 500: '#b2c2ca', 600: '#c1d0d7',
-    700: '#d2dee3', 800: '#e1eaef', 900: '#f1f6f8', 950: '#ffffff',
+    200: '#e1e1e1', 300: '#cecece', 400: '#ababab', 500: '#b6b6b6',
+    600: '#c4c4c4', 700: '#d6d6d6', 800: '#e6e6e6', 900: '#f5f5f5', 950: '#ffffff',
   }),
 };
 const borderColor = {
-  slate: shades('line', 'slate', slate, { 100: '#304551', 200: '#405663', 300: '#637b88' }),
+  slate: shades('line', 'slate', slate, {
+    100: '#373737', 200: '#494949', 300: '#747474',
+    600: '#606060', 700: '#484848', 800: '#393939',
+  }),
 };
 
 const accents = { blue: harborBlue, teal: colors.teal, emerald: colors.emerald,
   amber: colors.amber, orange: colors.orange, red: colors.red, rose: colors.rose,
   purple: colors.purple, indigo: colors.indigo };
 for (const [name, palette] of Object.entries(accents)) {
-  backgroundColor[name] = shades('bg', name, palette, { 50: palette[950], 100: palette[900] });
+  // Use a muted blue accent on charcoal while preserving each status color.
+  const night = name === 'blue' ? colors.slate : palette;
+  backgroundColor[name] = shades('bg', name, palette, {
+    50: night[950], 100: night[900],
+    ...(name === 'blue' && { 500: '#53657b', 600: '#485a70', 700: '#384a60' }),
+  });
   textColor[name] = shades('text', name, palette, {
-    500: palette[300], 600: palette[300], 700: palette[200],
-    800: palette[200], 900: palette[100], 950: palette[100],
+    500: night[300], 600: night[300], 700: night[200],
+    800: night[200], 900: night[100], 950: night[100],
   });
   borderColor[name] = shades('line', name, palette, {
-    100: palette[900], 200: palette[800], 300: palette[700],
+    100: night[900], 200: night[800], 300: night[700],
   });
 }
 

@@ -71,7 +71,7 @@ html, body, button, input, select, textarea {
   --navbar-tint: 15 23 42;
 }
 
-:root[data-theme='dark'] .navbar-glass:not(.navbar-glass-dark) {
+:root[data-theme='dark'] .navbar-glass {
   --navbar-tint: var(--surface);
 }
 
@@ -80,9 +80,9 @@ html, body, button, input, select, textarea {
 }
 
 :root[data-theme='dark'] {
-  --scroll-track: #101f29;
-  --scroll-thumb: #526c7b;
-  --scroll-thumb-hover: #708b98;
+  --scroll-track: #191919;
+  --scroll-thumb: #5d5d5d;
+  --scroll-thumb-hover: #7a7a7a;
   background-color: rgb(var(--bg-slate-50));
 }
 
