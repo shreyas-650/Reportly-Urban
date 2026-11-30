@@ -89,7 +89,7 @@ Reportly Urban enables citizens to report civic infrastructure problems (pothole
 
 ## Features
 
-The public, citizen, officer, and admin views share a responsive cobalt glass theme. The 3D city is a static WebP with a smaller phone version. Google Sans is served locally under the SIL Open Font License in [the font assets](./frontend/public/fonts/OFL.txt). The homepage city illustration is decorative. Complaint records, status counts, and map markers come from the application's data services.
+The public, citizen, officer, and admin views share a responsive cobalt glass theme. The 3D city is a static WebP with a smaller phone version. Faint civic icons appear in the background on hover on devices with a fine pointer and respect reduced-motion settings. Google Sans is served locally under the SIL Open Font License in [the font assets](./frontend/public/fonts/OFL.txt). The homepage city illustration is decorative. Complaint records, status counts, and map markers come from the application's data services.
 
 ### Citizen Portal
 - **Issue Reporting with Photo & Map Pin (`/report`):** Upload civic photographs (EXIF/GPS metadata stripped client-side before upload), pin coordinates on an interactive Mapbox map or auto-detect GPS, and submit safely using RFC 4122 UUID v4 `idempotency_key` protection.

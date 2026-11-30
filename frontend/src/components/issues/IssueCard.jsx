@@ -27,7 +27,7 @@ export default function IssueCard({ complaint, fromSearch = '' }) {
       : undefined;
 
   return (
-    <article className="bg-white rounded-xl border border-slate-200/90 hover:border-teal-400 shadow-2xs hover:shadow-sm transition-shadow p-5 flex flex-col justify-between gap-4 h-full">
+    <article className="public-issue-card bg-white rounded-xl border border-slate-200/90 hover:border-teal-400 shadow-2xs hover:shadow-sm transition-shadow p-5 flex flex-col justify-between gap-4 h-full">
       <div className="space-y-2.5">
         <div className="flex items-start justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
