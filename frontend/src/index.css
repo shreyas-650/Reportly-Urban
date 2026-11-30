@@ -36,19 +36,25 @@ html, body, button, input, select, textarea {
 }
 
 /* Custom scrollbars */
+:root {
+  --scroll-track: #f1f5f9;
+  --scroll-thumb: #cbd5e1;
+  --scroll-thumb-hover: #94a3b8;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--scroll-thumb);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--scroll-thumb-hover);
 }
 
 @keyframes scroll-reveal {
@@ -74,7 +80,9 @@ html, body, button, input, select, textarea {
 }
 
 :root[data-theme='dark'] {
-  scrollbar-color: #526c7b #101f29;
+  --scroll-track: #101f29;
+  --scroll-thumb: #526c7b;
+  --scroll-thumb-hover: #708b98;
   background-color: rgb(var(--bg-slate-50));
 }
 
@@ -138,7 +146,7 @@ html, body, button, input, select, textarea {
 
 @media screen and (prefers-reduced-motion: no-preference) {
   :root.theme-revealing::view-transition-new(root) {
-    animation: reveal-theme 560ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation: reveal-theme 760ms cubic-bezier(0.37, 0, 0.33, 1) both;
   }
 }
 
