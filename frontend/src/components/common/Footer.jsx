@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col gap-4 border-b border-slate-200 py-7 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/" className="self-start sm:self-auto">
-            <img src="/logo.png" alt="Reportly Urban home" className="h-9 w-auto" />
+            <img src="/logo.png" alt="Reportly Urban home" className="brand-logo h-9 w-auto" />
           </Link>
           <p className="max-w-md text-slate-600">Report a civic issue, follow its progress, and verify the repair.</p>
         </div>

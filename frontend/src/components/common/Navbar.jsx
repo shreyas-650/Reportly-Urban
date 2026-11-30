@@ -16,6 +16,7 @@ import {
 import Button from './Button';
 import AuthModal from './AuthModal';
 import NotificationBell from './NotificationBell';
+import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../../context/AuthContext';
 
 export default function Navbar() {
@@ -90,19 +91,19 @@ export default function Navbar() {
     <>
       <header className="navbar-glass sticky top-2 sm:top-3 z-40 mx-auto mt-2 sm:mt-3 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl rounded-2xl border border-slate-200/75 shadow-[0_5px_24px_-8px_rgba(23,46,61,0.30)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center gap-1 sm:gap-2 h-16">
             
             {/* Logo */}
-            <Link to="/" className="flex items-center group py-1" onClick={handleNavClick}>
+            <Link to="/" className="mr-auto min-w-0 flex items-center group py-1" onClick={handleNavClick}>
               <img
                 src="/logo.png"
                 alt="Reportly Urban Logo"
-                className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-102"
+                className="brand-logo h-9 sm:h-10 w-auto min-w-0 object-contain transition-transform group-hover:scale-102"
               />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex whitespace-nowrap items-center gap-1">
+            <nav className="mr-auto hidden lg:flex whitespace-nowrap items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
@@ -118,6 +119,7 @@ export default function Navbar() {
               ))}
             </nav>
 
+            <ThemeToggle />
             {/* Desktop Action Buttons / Auth State */}
             <div className="hidden lg:flex whitespace-nowrap items-center gap-2.5">
               {isAuthenticated && isOfficer && <NotificationBell role="officer" />}

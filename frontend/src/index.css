@@ -65,6 +65,19 @@ html, body, button, input, select, textarea {
   --navbar-tint: 15 23 42;
 }
 
+:root[data-theme='dark'] .navbar-glass:not(.navbar-glass-dark) {
+  --navbar-tint: var(--surface);
+}
+
+:root[data-theme='dark'] .brand-logo {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-theme='dark'] {
+  scrollbar-color: #526c7b #101f29;
+  background-color: rgb(var(--bg-slate-50));
+}
+
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navbar-glass {
     background-color: rgb(var(--navbar-tint) / 0.76);

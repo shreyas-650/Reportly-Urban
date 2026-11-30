@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import NotificationBell from '../components/common/NotificationBell';
+import ThemeToggle from '../components/common/ThemeToggle';
 
 export default function AdminLayout() {
   const { citizenInfo, signOut } = useAuth();
@@ -117,7 +118,8 @@ export default function AdminLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
+            <ThemeToggle darkHeader />
             <NotificationBell role="admin" darkHeader={true} />
 
             <Link
