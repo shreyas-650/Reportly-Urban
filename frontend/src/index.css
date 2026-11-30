@@ -156,7 +156,7 @@ html, body, button, input, select, textarea {
     mask-image: radial-gradient(circle at var(--theme-origin),
       black calc(var(--theme-reveal-front) - var(--theme-edge)),
       transparent var(--theme-reveal-front));
-    animation: reveal-theme 760ms cubic-bezier(0.37, 0, 0.33, 1) both;
+    animation: reveal-theme 900ms cubic-bezier(0.32, 0, 0.22, 1) both;
   }
 }
 
