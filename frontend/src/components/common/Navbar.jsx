@@ -88,7 +88,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-2 sm:top-3 z-40 mx-auto mt-2 sm:mt-3 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl rounded-2xl border border-slate-200 bg-white/95 shadow-[0_5px_24px_-8px_rgba(23,46,61,0.30)] backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
@@ -102,7 +102,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden lg:flex whitespace-nowrap items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
@@ -119,7 +119,7 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Action Buttons / Auth State */}
-            <div className="hidden md:flex items-center gap-2.5">
+            <div className="hidden lg:flex whitespace-nowrap items-center gap-2.5">
               {isAuthenticated && isOfficer && <NotificationBell role="officer" />}
               {isAuthenticated && isAdmin && <NotificationBell role="admin" />}
               {isAuthenticated ? (
@@ -246,7 +246,7 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center md:hidden gap-2">
+            <div className="flex items-center lg:hidden gap-2">
               {canReportIssue && (
                 <Link to="/report" onClick={handleReportNavClick}>
                   <Button variant="primary" size="sm" icon={PlusCircle}>
@@ -259,6 +259,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus:outline-none"
                 aria-label="Toggle Navigation"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -268,7 +269,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
+          <div className="lg:hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-b-2xl border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}

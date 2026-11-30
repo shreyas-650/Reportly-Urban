@@ -14,6 +14,112 @@ import {
   formatResolutionRate,
 } from '../services/publicService';
 
+function StreetlightWorkflow() {
+  return (
+    <svg viewBox="0 0 480 438" role="img" aria-labelledby="workflow-title workflow-desc"
+      className="w-full max-w-lg justify-self-center rounded-3xl bg-slate-900">
+      <title id="workflow-title">How a broken streetlight gets fixed</title>
+      <desc id="workflow-desc">
+        A citizen submits a photo of a broken streetlight. The lighting department receives the
+        report and assigns an officer. The officer repairs the light and uploads a completion
+        photo. The citizen compares the photos and confirms the repair.
+      </desc>
+      <defs>
+        <g id="workflow-lamp" fill="none" stroke="#244856" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 0v-43q0-9 9-9h6" />
+          <path d="M12-52q7-8 14 0z" fill="#abc4c7" />
+          <path d="M-4 0h8" />
+        </g>
+        <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="m0 0 8 4-8 4z" fill="#83d7c4" />
+        </marker>
+      </defs>
+      <text x="23" y="34" fill="white" fontSize="21" fontWeight="650">How a streetlight gets fixed</text>
+
+      {/* Arrows follow reading order, including the handoff between rows. */}
+      <g fill="none" stroke="#83d7c4" strokeWidth="2.5" markerEnd="url(#workflow-arrow)">
+        <path d="M224 115h30" />
+        <path d="M362 212v7q0 8-8 8H126q-8 0-8 8v4" />
+        <path d="M224 309h30" />
+      </g>
+
+      {/* Each panel shows the same report at a different handoff. */}
+      <g transform="translate(18 50)">
+        <rect width="202" height="162" rx="13" fill="#edf5f5" />
+        <g transform="translate(51 9)" strokeLinejoin="round">
+          <rect x="0" y="0" width="65" height="76" rx="9" fill="#244856" />
+          <rect x="5" y="5" width="55" height="53" rx="5" fill="#b9dae1" />
+          <path d="M5 50l15-9 14 5 12-9 14 8v13H5z" fill="#80a6ad" />
+          <use href="#workflow-lamp" transform="translate(25 51) scale(.72)" />
+          <circle cx="32" cy="67" r="4" fill="white" />
+          <path d="M69 49h19a11 11 0 0 1 0 22H69z" fill="#c7e8dd" />
+          <path d="M79 65V54m-5 5 5-5 5 5" fill="none" stroke="#216657" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+        <text x="14" y="105" fill="#142f3c" fontSize="18" fontWeight="700">Citizen reports</text>
+        <text x="14" y="128" fill="#385563" fontSize="15">
+          <tspan x="14">Sends a photo of the</tspan><tspan x="14" dy="19">broken streetlight.</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(260 50)">
+        <rect width="202" height="162" rx="13" fill="#edf5f5" />
+        <g transform="translate(42 17)" stroke="#244856" strokeWidth="2.5" strokeLinejoin="round">
+          <path d="M0 22 39 2l39 20z" fill="#98c2c6" />
+          <circle cx="39" cy="15" r="3" fill="white" stroke="none" />
+          <path d="M8 25h62v32H8z" fill="#d6e7e7" />
+          <path d="M16 29v23m14-23v23m16-23v23m14-23v23" strokeWidth="5" />
+          <path d="M4 57h70v6H4z" fill="#98c2c6" />
+          <rect x="67" y="24" width="40" height="44" rx="5" fill="white" />
+          <path d="M77 34h19m-19 7h12" stroke="#89a6ae" />
+          <path d="m78 55 5 5 13-13" fill="none" stroke="#217969" strokeWidth="3" />
+        </g>
+        <text x="14" y="105" fill="#142f3c" fontSize="18" fontWeight="700">Department assigns</text>
+        <text x="14" y="128" fill="#385563" fontSize="15">
+          <tspan x="14">The lighting team assigns</tspan><tspan x="14" dy="19">the report to an officer.</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(18 242)">
+        <rect width="202" height="170" rx="13" fill="#edf5f5" />
+        <g transform="translate(43 1)" strokeLinecap="round" strokeLinejoin="round">
+          <use href="#workflow-lamp" transform="translate(18 79) scale(1.15)" />
+          <path d="M72 80 49 38m35 42L61 38M68 68h8m-14-10h8m-13-10h8" fill="none" stroke="#819ca3" strokeWidth="3" />
+          <path d="m70 57 5 12 11 4m-19-16-6 11" fill="none" stroke="#244856" strokeWidth="5" />
+          <path d="m68 40-4 15 10 3 5-14" fill="#f2bb69" stroke="#244856" strokeWidth="2" />
+          <path d="m71 45-13-3-9-11" fill="none" stroke="#244856" strokeWidth="4" />
+          <circle cx="75" cy="32" r="7" fill="#b57b55" />
+          <path d="M67 31q1-14 15-5l2 5z" fill="#f6c66d" stroke="#244856" strokeWidth="2" />
+          <path d="M37 25v5m-7-8-3 4m17-4 3 4" stroke="#c78824" strokeWidth="2.5" />
+        </g>
+        <text x="14" y="100" fill="#142f3c" fontSize="18" fontWeight="700">Officer repairs</text>
+        <text x="14" y="122" fill="#385563" fontSize="15">
+          <tspan x="14">Fixes the light and sends</tspan><tspan x="14" dy="19">a completion photo.</tspan>
+        </text>
+      </g>
+
+      <g transform="translate(260 242)">
+        <rect width="202" height="170" rx="13" fill="#def2e9" />
+        <g transform="translate(32 15)" strokeLinejoin="round">
+          <rect x="0" y="5" width="54" height="52" rx="5" fill="white" stroke="#86a4aa" strokeWidth="2" />
+          <rect x="5" y="10" width="44" height="37" rx="2" fill="#bdd2d6" />
+          <use href="#workflow-lamp" transform="translate(20 44) scale(.56)" />
+          <path d="M58 31h11m-5-5 5 5-5 5" fill="none" stroke="#47766e" strokeWidth="2" />
+          <rect x="74" y="5" width="54" height="52" rx="5" fill="white" stroke="#558b78" strokeWidth="2" />
+          <rect x="79" y="10" width="44" height="37" rx="2" fill="#d1e7dd" />
+          <circle cx="105" cy="20" r="9" fill="#ffdf90" />
+          <use href="#workflow-lamp" transform="translate(94 44) scale(.56)" />
+          <circle cx="128" cy="51" r="11" fill="#176957" stroke="#def2e9" strokeWidth="2" />
+          <path d="m123 51 3 3 7-7" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+        <text x="14" y="100" fill="#143d35" fontSize="18" fontWeight="700">Citizen verifies</text>
+        <text x="14" y="122" fill="#325b50" fontSize="15">
+          <tspan x="14">Compares both photos</tspan><tspan x="14" dy="19">and confirms the repair.</tspan>
+        </text>
+      </g>
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const navigate = useNavigate();
   const { isAuthenticated, isCitizen } = useAuth();
@@ -108,16 +214,16 @@ export default function HomePage() {
     <div className="space-y-16 lg:space-y-24 pb-16">
       
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
+      <section className="relative pt-10 pb-12 lg:py-16 border-b border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto grid items-center gap-8 px-5 sm:px-8 md:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div className="min-w-0 max-w-2xl">
             
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-6">
               <ShieldCheck className="w-4 h-4 text-blue-600" />
               <span>Civic Accountability & Transparent Governance</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-4xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
               Your City. Your Voice.{' '}
               <span className="text-blue-600">Your Responsibility.</span>
             </h1>
@@ -126,7 +232,7 @@ export default function HomePage() {
               Reportly Urban bridges citizens with municipal departments. Snap a photo of potholes, trash accumulation, broken lights, or drainage failures and track resolution with timestamped audits.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-start gap-3.5">
               {canReportIssue && (
                 <Link to="/report" className="w-full sm:w-auto">
                   <Button variant="primary" size="lg" className="w-full sm:w-auto px-7" icon={PlusCircle}>
@@ -141,7 +247,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-medium">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 font-medium">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Direct Municipal Routing
               </span>
@@ -154,6 +260,8 @@ export default function HomePage() {
             </div>
 
           </div>
+
+          <StreetlightWorkflow />
         </div>
       </section>
 
