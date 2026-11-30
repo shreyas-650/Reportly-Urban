@@ -73,6 +73,11 @@ html, body, button, input, select, textarea {
 
 :root[data-theme='dark'] .navbar-glass {
   --navbar-tint: var(--bg-slate-200);
+  border-color: rgb(var(--surface-border));
+}
+
+:root[data-theme='dark'] :where(.bg-white.border:is(.rounded-xl, .rounded-2xl, .rounded-3xl)) {
+  --line-slate-200: var(--surface-border);
 }
 
 :root[data-theme='dark'] .brand-logo {
@@ -80,6 +85,7 @@ html, body, button, input, select, textarea {
 }
 
 :root[data-theme='dark'] {
+  --surface-border: 91 91 91;
   --scroll-track: #191919;
   --scroll-thumb: #5d5d5d;
   --scroll-thumb-hover: #7a7a7a;
