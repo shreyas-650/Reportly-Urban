@@ -383,13 +383,13 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <Link
           to="/officer"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 rounded"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Officer Alerts
         </Link>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-lg border border-teal-200">
+          <span className="font-mono text-xs font-bold text-blue-800 bg-blue-50 px-3 py-1 rounded-lg border border-blue-200">
             {complaint.complaint_reference}
           </span>
           <StatusBadge status={complaint.status} size="sm" />
@@ -424,7 +424,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
               </h1>
               <div className="text-xs text-slate-600 mt-2 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-teal-600" />
+                  <MapPin className="w-3.5 h-3.5 text-blue-600" />
                   {complaint.location} ({complaint.ward})
                 </span>
                 {complaint.department_name && (
@@ -460,7 +460,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
             {/* Problem Photograph */}
             <div className="space-y-2 text-xs pt-2 border-t border-slate-100">
               <span className="font-bold text-slate-700 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <ImageIcon className="w-3.5 h-3.5 text-teal-600" /> Problem Photograph
+                <ImageIcon className="w-3.5 h-3.5 text-blue-600" /> Problem Photograph
               </span>
               {complaint.signed_image_url ? (
                 <div className="rounded-xl overflow-hidden border border-slate-200 max-h-96 bg-slate-900 flex items-center justify-center relative">
@@ -521,7 +521,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <History className="w-4 h-4 text-teal-600" />
+              <History className="w-4 h-4 text-blue-600" />
               Sanitized Status Progress
             </h2>
             <ComplaintTimeline
@@ -535,7 +535,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <Clock className="w-4 h-4 text-teal-600" />
+                <Clock className="w-4 h-4 text-blue-600" />
                 Officer Field Actions
               </h2>
               <StatusBadge status={complaint.status} size="sm" />
@@ -554,7 +554,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
               <button
                 type="button"
                 onClick={() => handleOpenTransition('in_progress')}
-                className="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
               >
                 <Check className="w-4 h-4" /> Commence Fieldwork (In Progress)
               </button>
@@ -562,7 +562,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
               <button
                 type="button"
                 onClick={() => handleOpenTransition('resolved')}
-                className="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
               >
                 <ShieldCheck className="w-4 h-4" /> Upload Completion Proof &amp; Resolve
               </button>
@@ -575,7 +575,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-teal-600" />
+              <ShieldAlert className="w-4 h-4 text-blue-600" />
               Escalations for This Case
             </h2>
             {!complaint.escalations || complaint.escalations.length === 0 ? (
@@ -651,7 +651,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
                 </label>
                 <div className="border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50 space-y-3">
                   <div className="flex items-center gap-2">
-                    <Upload className="w-4 h-4 text-teal-600 shrink-0" />
+                    <Upload className="w-4 h-4 text-blue-600 shrink-0" />
                     <input
                       id="officer-proof-file"
                       type="file"
@@ -678,7 +678,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
                   )}
 
                   {photoState.status === 'uploading' && (
-                    <div role="status" className="p-2.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 flex items-center gap-2">
+                    <div role="status" className="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 flex items-center gap-2">
                       <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
                       <span>Uploading, verifying image integrity, and removing location metadata...</span>
                     </div>
@@ -749,7 +749,7 @@ export default function OfficerComplaintDetailsPage({ fetcher = null, resolution
                   statusCheckFailed ||
                   (transitionTarget === 'resolved' && photoState.status !== 'completed')
                 }
-                className="px-4 py-2 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting
                   ? 'Submitting...'

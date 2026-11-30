@@ -1,36 +1,37 @@
 import React, { lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import CivicCursor from './components/common/CivicCursor';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
-import AccountabilityDashboardPage from './pages/AccountabilityDashboardPage';
-import ExploreIssuesPage from './pages/ExploreIssuesPage';
-import PublicComplaintDetailsPage from './pages/PublicComplaintDetailsPage';
-import CitizenDashboard from './pages/CitizenDashboard';
-import CitizenRewardsPage from './pages/CitizenRewardsPage';
-import AccessDeniedPage from './pages/AccessDeniedPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
-import AdminOverviewPage from './pages/admin/AdminOverviewPage';
-import AdminDepartmentsPage from './pages/admin/AdminDepartmentsPage';
-import AdminOfficersPage from './pages/admin/AdminOfficersPage';
-import AdminEscalationsPage from './pages/admin/AdminEscalationsPage';
-import AdminDisputedComplaintsPage from './pages/admin/AdminDisputedComplaintsPage';
-import AdminDuplicatesPage from './pages/admin/AdminDuplicatesPage';
-import AdminScreeningQueuePage from './pages/admin/AdminScreeningQueuePage';
-import AdminAccuracyAppealsPage from './pages/admin/AdminAccuracyAppealsPage';
-import AdminRewardsPage from './pages/admin/AdminRewardsPage';
-import AdminSlaRulesPage from './pages/admin/AdminSlaRulesPage';
-import OfficerNotificationsPage from './pages/officer/OfficerNotificationsPage';
 import { ComplaintProvider } from './context/ComplaintContext';
 import { AuthProvider } from './context/AuthContext';
 
-// Load the map engine only on routes that use it.
+// Download each workspace and its dependencies when the route opens.
 const ReportIssuePage = lazy(() => import('./pages/ReportIssuePage'));
 const PublicMapPage = lazy(() => import('./pages/PublicMapPage'));
 const IssueDetailsPage = lazy(() => import('./pages/IssueDetailsPage'));
 const AdminComplaintsPage = lazy(() => import('./pages/admin/AdminComplaintsPage'));
 const AdminComplaintDetailsPage = lazy(() => import('./pages/admin/AdminComplaintDetailsPage'));
 const OfficerComplaintDetailsPage = lazy(() => import('./pages/officer/OfficerComplaintDetailsPage'));
+const AccountabilityDashboardPage = lazy(() => import('./pages/AccountabilityDashboardPage'));
+const ExploreIssuesPage = lazy(() => import('./pages/ExploreIssuesPage'));
+const PublicComplaintDetailsPage = lazy(() => import('./pages/PublicComplaintDetailsPage'));
+const CitizenDashboard = lazy(() => import('./pages/CitizenDashboard'));
+const CitizenRewardsPage = lazy(() => import('./pages/CitizenRewardsPage'));
+const AccessDeniedPage = lazy(() => import('./pages/AccessDeniedPage'));
+const AdminOverviewPage = lazy(() => import('./pages/admin/AdminOverviewPage'));
+const AdminDepartmentsPage = lazy(() => import('./pages/admin/AdminDepartmentsPage'));
+const AdminOfficersPage = lazy(() => import('./pages/admin/AdminOfficersPage'));
+const AdminEscalationsPage = lazy(() => import('./pages/admin/AdminEscalationsPage'));
+const AdminDisputedComplaintsPage = lazy(() => import('./pages/admin/AdminDisputedComplaintsPage'));
+const AdminDuplicatesPage = lazy(() => import('./pages/admin/AdminDuplicatesPage'));
+const AdminScreeningQueuePage = lazy(() => import('./pages/admin/AdminScreeningQueuePage'));
+const AdminAccuracyAppealsPage = lazy(() => import('./pages/admin/AdminAccuracyAppealsPage'));
+const AdminRewardsPage = lazy(() => import('./pages/admin/AdminRewardsPage'));
+const AdminSlaRulesPage = lazy(() => import('./pages/admin/AdminSlaRulesPage'));
+const OfficerNotificationsPage = lazy(() => import('./pages/officer/OfficerNotificationsPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -48,6 +49,7 @@ export default function App() {
       <ComplaintProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <CivicCursor />
           <Routes>
             <Route path="/" element={<MainLayout />}>
               {/* Public Routes */}

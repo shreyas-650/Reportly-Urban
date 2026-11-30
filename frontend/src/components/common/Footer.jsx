@@ -1,3 +1,4 @@
+import Brand from './Brand';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneCall } from 'lucide-react';
@@ -14,12 +15,8 @@ export default function Footer() {
           
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block bg-white px-3.5 py-1.5 rounded-xl shadow-xs hover:bg-slate-50 transition-colors">
-              <img
-                src="/logo.png"
-                alt="Reportly Urban Logo"
-                className="h-7 w-auto object-contain"
-              />
+            <Link to="/" className="inline-flex text-white rounded-xl">
+              <Brand />
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed">
               Report. Track. Resolve. Verify.

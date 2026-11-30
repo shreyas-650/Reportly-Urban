@@ -18,6 +18,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandMark } from '../components/common/Brand';
 import PageOutlet from './PageOutlet';
 import NotificationBell from '../components/common/NotificationBell';
 
@@ -106,12 +107,10 @@ export default function AdminLayout() {
       <header className="admin-header bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-xs">
-              RU
-            </div>
+            <BrandMark />
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-base tracking-tight text-white">ReportlyUrban</span>
+                <span className="font-extrabold text-base tracking-tight text-white">Reportly Urban</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
                   Municipal Admin
                 </span>

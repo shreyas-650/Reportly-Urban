@@ -1,3 +1,4 @@
+import Brand from './Brand';
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -106,11 +107,7 @@ export default function Navbar() {
             
             {/* Logo */}
             <Link to="/" className="flex items-center group py-1" onClick={handleNavClick}>
-              <img
-                src="/logo.png"
-                alt="Reportly Urban Logo"
-                className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-102"
-              />
+              <Brand />
             </Link>
 
             {/* Desktop Navigation */}
@@ -179,9 +176,9 @@ export default function Navbar() {
                           <Link
                             to="/officer"
                             onClick={() => setUserDropdownOpen(false)}
-                            className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-teal-700 hover:bg-teal-50 font-semibold transition-colors"
+                            className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-blue-700 hover:bg-blue-50 font-semibold transition-colors"
                           >
-                            <ShieldCheck className="w-4 h-4 text-teal-600" />
+                            <ShieldCheck className="w-4 h-4 text-blue-600" />
                             Officer Alerts &amp; Reminders
                           </Link>
                         )}
@@ -311,9 +308,9 @@ export default function Navbar() {
                     <Link
                       to="/officer"
                       onClick={handleNavClick}
-                      className="flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg text-teal-700 hover:bg-teal-50"
+                      className="flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg text-blue-700 hover:bg-blue-50"
                     >
-                      <ShieldCheck className="w-4 h-4 text-teal-600" />
+                      <ShieldCheck className="w-4 h-4 text-blue-600" />
                       <span>Officer Alerts &amp; Reminders</span>
                     </Link>
                   )}

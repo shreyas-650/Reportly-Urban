@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { PlusCircle, Search, ShieldCheck, CheckCircle2, Clock, MapPinned, LocateFixed, Layers3, Camera, ClipboardList, AlertTriangle, AlertCircle, RefreshCw } from 'lucide-react';
+import { PlusCircle, Search, ShieldCheck, CheckCircle2, Clock, MapPinned, Building2, LocateFixed, Layers3, Camera, ClipboardList, AlertTriangle, AlertCircle, RefreshCw } from 'lucide-react';
 import Button from '../components/common/Button';
 import StatisticsCard from '../components/dashboard/StatisticsCard';
 import IssueCategoryCard from '../components/issues/IssueCategoryCard';
@@ -107,24 +107,26 @@ export default function HomePage() {
   return (
     <div className="portal-home max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <section className="city-hero" aria-labelledby="city-heading">
-        <img className="city-photo" src="/city-at-dusk.webp" alt="" width="1680" height="840" fetchPriority="high" />
+        <picture className="city-scene">
+          <source media="(max-width: 639px)" srcSet="/civic-city-small.webp" />
+          <img className="city-photo" src="/civic-city.webp" alt="" width="760" height="507" fetchPriority="high" />
+        </picture>
         <div className="city-hero-copy">
-          <div className="hero-context"><Layers3 size={16} aria-hidden="true" /> Citizen portal</div>
-          <h1 id="city-heading">Your City. <em>Your Voice.</em></h1>
-          <p>Report a problem in your neighbourhood, follow the municipal response, and verify the repair.</p>
+          <div className="hero-context"><Building2 size={16} aria-hidden="true" /> Resident services</div>
+          <h1 id="city-heading">Spot an issue? <em>Pin it here.</em></h1>
+          <p>Report a problem on your street and follow the repair from submission to verification.</p>
           <div className="hero-actions">
-            {canReportIssue && <Link className="hero-primary" to="/report"><PlusCircle size={18} />Report an Issue</Link>}
+            {canReportIssue && <Link className="hero-primary" to="/report"><PlusCircle size={18} />Start a report</Link>}
             <Link className="hero-secondary" to="/issues"><Search size={18} />Explore Issues</Link>
           </div>
         </div>
         <Link className="hero-map" to="/map"><MapPinned size={22} /><span>View issue map</span></Link>
       </section>
 
-      <section aria-labelledby="services-heading" className="home-block">
+      <section aria-labelledby="services-heading" className="home-block service-panel">
         <div className="section-heading">
           <div>
-            <p className="section-label">Municipal services</p>
-            <h2 id="services-heading">Browse by issue</h2>
+            <h2 id="services-heading">What needs attention?</h2>
           </div>
           {canReportIssue && <Link className="section-link" to="/report"><PlusCircle size={16} />File Custom Report</Link>}
         </div>
