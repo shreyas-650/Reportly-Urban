@@ -5,39 +5,72 @@ const preferenceKey = 'reportly-theme';
 
 export default function ThemeToggle({ darkHeader = false }) {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
-  const finishTransition = useRef(null);
+  const reveal = useRef(null);
 
-  function apply(darkMode) {
-    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
-    setDark(darkMode);
+  function clearReveal() {
+    const root = document.documentElement;
+    reveal.current = null;
+    root.classList.remove('theme-revealing');
+    root.style.removeProperty('--theme-origin');
+    root.style.removeProperty('--theme-radius');
+  }
+
+  function finishReveal() {
+    if (!reveal.current) return;
+    const { transition, theme } = reveal.current;
+    document.documentElement.dataset.theme = theme;
+    transition.skipTransition();
+    clearReveal();
   }
 
   useEffect(() => {
     function syncPreference(event) {
-      if (event.key === preferenceKey || event.key === null) apply(event.newValue === 'dark');
+      if (event.key !== preferenceKey && event.key !== null) return;
+      finishReveal();
+      const darkMode = event.newValue === 'dark';
+      document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+      setDark(darkMode);
     }
     window.addEventListener('storage', syncPreference);
     return () => {
       window.removeEventListener('storage', syncPreference);
-      window.clearTimeout(finishTransition.current);
-      document.documentElement.classList.remove('theme-switching');
+      finishReveal();
     };
   }, []);
 
-  function toggle() {
-    const next = !dark;
-    if (window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
-      const root = document.documentElement;
-      root.classList.add('theme-switching');
-      window.clearTimeout(finishTransition.current);
-      finishTransition.current = window.setTimeout(() => root.classList.remove('theme-switching'), 450);
-    }
-    apply(next);
+  function toggle(event) {
+    finishReveal();
+    const root = document.documentElement;
+    const next = root.dataset.theme !== 'dark';
+    const theme = next ? 'dark' : 'light';
+    setDark(next);
     try {
-      localStorage.setItem(preferenceKey, next ? 'dark' : 'light');
+      localStorage.setItem(preferenceKey, theme);
     } catch {
       // The choice still applies for this visit.
     }
+    if (!document.startViewTransition || !window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) {
+      root.dataset.theme = theme;
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.style.setProperty('--theme-origin', `${x}px ${y}px`);
+    root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`);
+    root.classList.add('theme-revealing');
+
+    const transition = document.startViewTransition(() => {
+      if (reveal.current?.transition === transition) root.dataset.theme = theme;
+    });
+    reveal.current = { transition, theme };
+    // A second activation can skip the snapshot before it is ready.
+    transition.ready.catch(() => {});
+    transition.finished.then(() => {
+      if (reveal.current?.transition === transition) clearReveal();
+    });
   }
 
   const colors = darkHeader

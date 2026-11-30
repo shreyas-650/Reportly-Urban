@@ -108,28 +108,8 @@ html, body, button, input, select, textarea {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  :root.theme-switching,
-  .theme-switching :where(body, .navbar-glass, .brand-logo, [class*='bg-'], [class*='text-'], [class*='border'], [class*='divide-'] > *) {
-    transition: background-color 360ms ease, color 360ms ease, border-color 360ms ease, filter 360ms ease;
-  }
-
   .theme-icons svg {
     transition: opacity 220ms ease, transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  :root.theme-switching::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    background: #ffdc9e;
-    opacity: 0;
-    animation: theme-flash 380ms ease-out;
-  }
-
-  :root.theme-switching[data-theme='dark']::after {
-    background: #c7e7ff;
   }
 
   :is(.grid, .flex-wrap) > [data-scroll-reveal]:nth-child(3n + 2) {
@@ -150,7 +130,19 @@ html, body, button, input, select, textarea {
   }
 }
 
-@keyframes theme-flash {
-  0%, 100% { opacity: 0; }
-  25% { opacity: 0.14; }
+:root.theme-revealing::view-transition-old(root),
+:root.theme-revealing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root.theme-revealing::view-transition-new(root) {
+    animation: reveal-theme 560ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes reveal-theme {
+  from { clip-path: circle(0px at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
 }
