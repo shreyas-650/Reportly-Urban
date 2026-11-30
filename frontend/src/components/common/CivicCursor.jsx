@@ -52,8 +52,8 @@ function CursorBadge({ pathname }) {
         }
         node.dataset.context = icon ? 'action' : 'page';
       }
-      const x = Math.min(clientX + 13, window.innerWidth - 34);
-      const y = Math.min(clientY + 13, window.innerHeight - 34);
+      const x = Math.min(clientX + 13, window.innerWidth - 30);
+      const y = Math.min(clientY + 13, window.innerHeight - 30);
       node.style.transform = `translate(${x}px, ${y}px)`;
       node.hidden = false;
       clearTimeout(timer);
