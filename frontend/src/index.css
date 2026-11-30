@@ -34,7 +34,7 @@
   color-scheme: light;
 }
 body { margin: 0; background: #eef2ff; }
-.portal-shell { background: linear-gradient(127deg, #f4f7ff, #e9edff 62%, #f2efff); }
+.portal-shell { background: #eef2ff; }
 .portal-shell main > .min-h-screen.bg-slate-50 { background: transparent; }
 .portal-shell :where(.bg-white):is(.rounded-lg,.rounded-xl,.rounded-2xl,.rounded-3xl):where(div,section,aside,article,form) {
   background: var(--pane);
@@ -123,32 +123,6 @@ body { margin: 0; background: #eef2ff; }
   .explorer-results > article { flex-basis: calc((100% - 2.5rem) / 3); }
 }
 .stats-card { font-variant-numeric: tabular-nums; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portal-shell { isolation: isolate; }
-  .portal-shell main { position: relative; }
-  .stats-card, .service-tile, .public-issue-card {
-    position: relative;
-    isolation: isolate;
-  }
-  .portal-shell main::before, .stats-card::before, .service-tile::before, .public-issue-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: inherit;
-    background: url('/civic-pattern.svg') repeat;
-    background-size: 560px 240px;
-    opacity: 0;
-    transition: opacity 180ms ease-out;
-  }
-  .portal-shell main:hover::before { opacity: .085; }
-  .stats-card::before, .service-tile::before, .public-issue-card::before {
-    background-size: 310px 133px;
-    background-position: right center;
-  }
-  .stats-card:hover::before, .service-tile:hover::before, .public-issue-card:hover::before { opacity: .09; }
-}
 @media (min-width: 1024px) { .admin-menu-toggle { display: none; } }
 @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-transparency: no-preference) {
   .portal-nav { background: #f9faffed; backdrop-filter: blur(8px); }
