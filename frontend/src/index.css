@@ -72,7 +72,7 @@ html, body, button, input, select, textarea {
 }
 
 :root[data-theme='dark'] .navbar-glass {
-  --navbar-tint: var(--surface);
+  --navbar-tint: var(--bg-slate-200);
 }
 
 :root[data-theme='dark'] .brand-logo {

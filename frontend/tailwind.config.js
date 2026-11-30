@@ -40,7 +40,7 @@ function shades(role, family, palette, overrides) {
 }
 
 const backgroundColor = {
-  white: themed('surface', '#ffffff', '#242424'),
+  white: themed('surface', '#ffffff', '#2c2c2c'),
   slate: shades('bg', 'slate', slate, {
     50: '#191919', 100: '#2d2d2d', 200: '#383838', 300: '#484848',
     400: '#686868', 500: '#707070', 600: '#555555', 700: '#434343',
