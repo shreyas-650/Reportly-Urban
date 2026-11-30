@@ -16,7 +16,6 @@ import IssueCard from '../components/issues/IssueCard';
 import { buildMapSearchParams } from '../utils/publicMapUtils';
 import {
   PUBLIC_CATEGORY_OPTIONS,
-  PUBLIC_PAGE_SIZE,
   PUBLIC_STATUS_OPTIONS,
   buildExplorerSearchParams,
   fetchPublicComplaints,
@@ -25,6 +24,8 @@ import {
   isValidUuid,
   parseExplorerSearchParams,
 } from '../services/publicService';
+
+const ISSUES_PER_PAGE = 21;
 
 export default function ExploreIssuesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -100,7 +101,7 @@ export default function ExploreIssuesPage() {
 
     try {
       const result = await fetchPublicComplaints(
-        { category, status, ward, page, pageSize: PUBLIC_PAGE_SIZE },
+        { category, status, ward, page, pageSize: ISSUES_PER_PAGE },
         { signal: controller.signal }
       );
 
@@ -194,7 +195,7 @@ export default function ExploreIssuesPage() {
   const totalSummary = formatSuppressedExplorerTotal(totalCount, countSuppressed);
   const totalPages =
     !totalSummary.suppressed && totalSummary.count > 0
-      ? Math.ceil(totalSummary.count / PUBLIC_PAGE_SIZE)
+      ? Math.ceil(totalSummary.count / ISSUES_PER_PAGE)
       : 1;
   const showPager = !loading && !errorState && !totalSummary.suppressed && totalPages > 1;
   const currentQueryString = useMemo(() => {
@@ -468,7 +469,7 @@ export default function ExploreIssuesPage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="flex flex-wrap gap-5 [&>*]:min-w-0 [&>*]:grow [&>*]:basis-full md:[&>*]:basis-[calc((100%-1.25rem)/2)] lg:[&>*]:basis-[calc((100%-2.5rem)/3)] [&>*]:h-auto">
             {items.map((item) => (
               <IssueCard
                 key={item.public_reference}
