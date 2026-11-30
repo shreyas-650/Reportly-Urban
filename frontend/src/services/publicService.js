@@ -9,7 +9,7 @@ const PUBLIC_API_BASE_URL = (
 
 const DEFAULT_TIMEOUT_MS = 12000;
 
-export const PUBLIC_PAGE_SIZE = 20;
+export const PUBLIC_PAGE_SIZE = 24;
 
 export const PUBLIC_ALLOWED_FIELDS = Object.freeze([
   'category',

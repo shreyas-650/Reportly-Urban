@@ -468,7 +468,7 @@ export default function ExploreIssuesPage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="explorer-results">
             {items.map((item) => (
               <IssueCard
                 key={item.public_reference}
