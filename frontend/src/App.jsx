@@ -1,6 +1,5 @@
 import React, { lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import CivicCursor from './components/common/CivicCursor';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -49,7 +48,6 @@ export default function App() {
       <ComplaintProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <CivicCursor />
           <Routes>
             <Route path="/" element={<MainLayout />}>
               {/* Public Routes */}
