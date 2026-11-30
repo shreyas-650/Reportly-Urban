@@ -47,7 +47,7 @@ export default function AdminOfficersPage() {
     setError(null);
     const [offRes, deptRes] = await Promise.all([
       fetchAdminOfficers(),
-      fetchAdminDepartments({ includeCounts: false }),
+      fetchAdminDepartments(),
     ]);
 
     if (offRes.error) {
@@ -133,7 +133,7 @@ export default function AdminOfficersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="workspace-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             Municipal Officer Directory & Personnel

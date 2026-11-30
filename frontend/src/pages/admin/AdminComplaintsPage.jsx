@@ -58,7 +58,7 @@ export default function AdminComplaintsPage() {
   // Load departments once for filter dropdown
   useEffect(() => {
     async function loadDepts() {
-      const { data } = await fetchAdminDepartments({ includeCounts: false });
+      const { data } = await fetchAdminDepartments();
       if (data) setDepartments(data);
     }
     loadDepts();
@@ -118,7 +118,7 @@ export default function AdminComplaintsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="workspace-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             Administrative Complaint Management & Triage

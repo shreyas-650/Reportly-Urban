@@ -33,7 +33,7 @@ function getKindBadge(item) {
   if (item.kind === 'escalation') {
     return {
       label: 'Escalation',
-      classes: 'bg-blue-50 text-blue-800 border-blue-200',
+      classes: 'bg-teal-50 text-teal-800 border-teal-200',
     };
   }
   if (item.kind === 'escalation_blocked') {
@@ -142,8 +142,8 @@ export default function NotificationBell({
   };
 
   const buttonClasses = darkHeader
-    ? 'relative p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors'
-    : 'relative p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors';
+    ? 'relative p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-400 transition-colors'
+    : 'relative p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-600 transition-colors';
 
   return (
     <div className="relative" ref={containerRef}>
@@ -163,7 +163,7 @@ export default function NotificationBell({
         {unreadCount > 0 && (
           <span
             data-testid="unread-badge"
-            className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs"
+            className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teal-500 text-white text-[10px] font-bold flex items-center justify-center shadow-xs"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -178,16 +178,16 @@ export default function NotificationBell({
         <div
           role="region"
           aria-label="Notifications list"
-          className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:top-auto sm:right-0 mt-2 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"
+          className="absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"
         >
           <div className="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-blue-400" />
+              <Bell className="w-4 h-4 text-teal-400" />
               <span className="text-xs font-bold tracking-wide uppercase">
                 {role === 'officer' ? 'Officer Alerts' : 'Admin Notifications'}
               </span>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600 text-white">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-600 text-white">
                   {unreadCount} unread
                 </span>
               )}
@@ -196,7 +196,7 @@ export default function NotificationBell({
               type="button"
               onClick={loadNotifications}
               disabled={loading}
-              className="text-slate-300 hover:text-white p-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="text-slate-300 hover:text-white p-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-400"
               aria-label="Refresh notifications"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -237,7 +237,7 @@ export default function NotificationBell({
                   <div
                     key={item.id}
                     className={`p-3.5 transition-colors ${
-                      item.is_read ? 'bg-white' : 'bg-blue-50/40'
+                      item.is_read ? 'bg-white' : 'bg-teal-50/40'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 mb-1">
@@ -256,7 +256,7 @@ export default function NotificationBell({
                           type="button"
                           onClick={() => handleMarkRead(item.id)}
                           disabled={markingId === item.id}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 focus:outline-none focus:underline disabled:opacity-50"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:text-teal-900 focus:outline-none focus:underline disabled:opacity-50"
                         >
                           <CheckCheck className="w-3.5 h-3.5" />
                           {markingId === item.id ? 'Saving...' : 'Mark read'}
@@ -274,7 +274,7 @@ export default function NotificationBell({
                       <Link
                         to={getTargetLink(item)}
                         onClick={() => setOpen(false)}
-                        className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:text-blue-900"
+                        className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:text-teal-900"
                       >
                         {item.complaint_reference || 'View'}
                         <ExternalLink className="w-3 h-3" />

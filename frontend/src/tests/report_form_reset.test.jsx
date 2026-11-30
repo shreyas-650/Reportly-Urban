@@ -6,7 +6,6 @@ import Navbar from '../components/common/Navbar';
 import ReportIssuePage from '../pages/ReportIssuePage';
 import ProtectedRoute from '../components/common/ProtectedRoute';
 import * as authCtx from '../context/AuthContext';
-import * as aiService from '../services/aiService';
 import * as complaintSvc from '../services/complaintService';
 
 vi.mock('../components/common/NotificationBell', () => ({
@@ -86,38 +85,6 @@ describe('Report Issue Reset Flow & Fresh Idempotency Keys', () => {
       },
       signOut: vi.fn(),
     });
-  });
-
-  it('lets a citizen apply photo suggestions before editing the title and description', async () => {
-    const suggestions = {
-      category: 'potholes',
-      title: 'Pothole beside the crossing',
-      description: 'A pothole covers part of the pedestrian crossing.',
-      detected_issue: 'Pothole',
-      confidence: 0.9,
-    };
-    vi.spyOn(aiService, 'analyzeIncidentPhoto').mockResolvedValue({ data: { suggestions } });
-    render(<MemoryRouter><ReportIssuePage /></MemoryRouter>);
-    const upload = screen.getByLabelText('Attach photograph');
-    const title = screen.getByRole('textbox', { name: /Issue Title/i });
-    const description = screen.getByRole('textbox', { name: /Detailed Description/i });
-    expect(upload.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(title.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-
-    const photo = new File(['image bytes'], 'crossing.jpg', { type: 'image/jpeg' });
-    fireEvent.change(upload, { target: { files: [photo] } });
-    fireEvent.click(await screen.findByRole('button', { name: /Analyze Photo with AI/i }));
-    const applyTitle = await screen.findByRole('button', { name: /Apply Title/i });
-    expect(title).toHaveValue('');
-    expect(description).toHaveValue('');
-    fireEvent.click(applyTitle);
-    fireEvent.click(screen.getByRole('button', { name: /Apply Description/i }));
-    expect(title).toHaveValue(suggestions.title);
-    expect(description).toHaveValue(suggestions.description);
-    fireEvent.change(title, { target: { value: 'Pothole at the east crossing' } });
-    fireEvent.change(description, { target: { value: 'The pothole is beside the east kerb.' } });
-    expect(title).toHaveValue('Pothole at the east crossing');
-    expect(description).toHaveValue('The pothole is beside the east kerb.');
   });
 
   it('clicking Navbar Report an Issue after submit resets success state to a fresh empty form with a new idempotencyKey', async () => {

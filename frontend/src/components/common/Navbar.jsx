@@ -1,4 +1,3 @@
-import Brand from './Brand';
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -80,18 +79,6 @@ export default function Navbar() {
     };
   }, [userDropdownOpen]);
 
-  useEffect(() => {
-    if (!mobileMenuOpen && !userDropdownOpen) return;
-    const dismiss = (event) => {
-      if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
-        setUserDropdownOpen(false);
-      }
-    };
-    document.addEventListener('keydown', dismiss);
-    return () => document.removeEventListener('keydown', dismiss);
-  }, [mobileMenuOpen, userDropdownOpen]);
-
   const handleSignOut = async () => {
     setUserDropdownOpen(false);
     setMobileMenuOpen(false);
@@ -101,25 +88,28 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="portal-nav sticky top-0 z-40">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
             {/* Logo */}
             <Link to="/" className="flex items-center group py-1" onClick={handleNavClick}>
-              <Brand />
+              <img
+                src="/logo.png"
+                alt="Reportly Urban Logo"
+                className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-102"
+              />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav aria-label="Main navigation" className="nav-track hidden lg:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  aria-current={isActive(link.path) ? "page" : undefined}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-full transition-colors ${
+                  className={`px-3.5 py-1.5 text-sm font-medium rounded-lg transition-colors ${
                     isActive(link.path)
-                      ? 'nav-current'
+                      ? 'text-blue-600 bg-blue-50/70'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
@@ -129,7 +119,7 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Action Buttons / Auth State */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2.5">
               {isAuthenticated && isOfficer && <NotificationBell role="officer" />}
               {isAuthenticated && isAdmin && <NotificationBell role="admin" />}
               {isAuthenticated ? (
@@ -176,9 +166,9 @@ export default function Navbar() {
                           <Link
                             to="/officer"
                             onClick={() => setUserDropdownOpen(false)}
-                            className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-blue-700 hover:bg-blue-50 font-semibold transition-colors"
+                            className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-teal-700 hover:bg-teal-50 font-semibold transition-colors"
                           >
-                            <ShieldCheck className="w-4 h-4 text-blue-600" />
+                            <ShieldCheck className="w-4 h-4 text-teal-600" />
                             Officer Alerts &amp; Reminders
                           </Link>
                         )}
@@ -247,26 +237,28 @@ export default function Navbar() {
               )}
 
               {canReportIssue && (
-                <Button as={Link} to="/report" onClick={handleReportNavClick} variant="primary" size="md" icon={PlusCircle}>
-                  Report an Issue
-                </Button>
+                <Link to="/report" onClick={handleReportNavClick}>
+                  <Button variant="primary" size="md" icon={PlusCircle}>
+                    Report an Issue
+                  </Button>
+                </Link>
               )}
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center lg:hidden gap-2">
+            <div className="flex items-center md:hidden gap-2">
               {canReportIssue && (
-                <Button as={Link} to="/report" onClick={handleReportNavClick} variant="primary" size="sm" icon={PlusCircle}>
-                  Report
-                </Button>
+                <Link to="/report" onClick={handleReportNavClick}>
+                  <Button variant="primary" size="sm" icon={PlusCircle}>
+                    Report
+                  </Button>
+                </Link>
               )}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 focus:outline-none"
                 aria-label="Toggle Navigation"
-                aria-expanded={mobileMenuOpen}
-                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -276,12 +268,11 @@ export default function Navbar() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div id="mobile-navigation" className="mobile-navigation lg:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
+          <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-4 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                aria-current={isActive(link.path) ? "page" : undefined}
                 onClick={handleNavClick}
                 className={`block px-3 py-2 text-base font-medium rounded-lg ${
                   isActive(link.path)
@@ -308,9 +299,9 @@ export default function Navbar() {
                     <Link
                       to="/officer"
                       onClick={handleNavClick}
-                      className="flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg text-blue-700 hover:bg-blue-50"
+                      className="flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg text-teal-700 hover:bg-teal-50"
                     >
-                      <ShieldCheck className="w-4 h-4 text-blue-600" />
+                      <ShieldCheck className="w-4 h-4 text-teal-600" />
                       <span>Officer Alerts &amp; Reminders</span>
                     </Link>
                   )}

@@ -12,11 +12,11 @@ export function sanitizeSearchTerm(term) {
 
 /**
  * Standardized overdue check:
- * Only complaints with an open status and a past deadline are overdue.
+ * sla_deadline < now AND status NOT IN ('resolved', 'rejected')
  */
 export function isComplaintOverdue(complaint) {
   if (!complaint?.sla_deadline) return false;
-  if (['resolved', 'rejected', 'not_confirmed_by_citizen'].includes(complaint.status)) return false;
+  if (complaint.status === 'resolved' || complaint.status === 'rejected') return false;
   return new Date(complaint.sla_deadline).getTime() < Date.now();
 }
 
@@ -125,7 +125,7 @@ export async function fetchAdminComplaints({
       const nowIso = new Date().toISOString();
       query = query
         .lt('sla_deadline', nowIso)
-        .not('status', 'in', '("resolved","rejected","not_confirmed_by_citizen")');
+        .not('status', 'in', '("resolved","rejected")');
     }
 
     // Text Search on complaint_number or title
@@ -185,7 +185,6 @@ export async function fetchAdminComplaintDetails(identifier) {
       assigned_officer_id,
       image_url,
       completion_image_url,
-      resolution_description,
       sla_deadline,
       created_at,
       updated_at,
@@ -209,22 +208,6 @@ export async function fetchAdminComplaintDetails(identifier) {
         phone_number,
         ward,
         badge_level
-      ),
-      statusHistory:complaint_status_history!complaint_id (
-        id, status, previous_status, title, public_description, internal_note, notes, created_at,
-        actor:profiles!actor_id (full_name, role)
-      ),
-      assignmentAudit:complaint_assignment_audit!complaint_id (
-        id, prev_priority, new_priority, prev_sla_deadline, new_sla_deadline, created_at,
-        actor:profiles!actor_id (full_name, role),
-        prev_department:departments!prev_department_id (name),
-        new_department:departments!new_department_id (name),
-        prev_officer:officers!prev_officer_id (official_name),
-        new_officer:officers!new_officer_id (official_name)
-      ),
-      evidence:complaint_resolution_evidence!complaint_id (
-        id, storage_path, file_size_bytes, mime_type, created_at,
-        uploader:profiles!uploaded_by (full_name)
       )
     `);
 
@@ -234,14 +217,7 @@ export async function fetchAdminComplaintDetails(identifier) {
       query = query.eq('complaint_number', identifier.trim());
     }
 
-    const { data: complaint, error: queryError } = await query
-      .order('created_at', { referencedTable: 'statusHistory', ascending: false })
-      .order('created_at', { referencedTable: 'assignmentAudit', ascending: false })
-      .eq('evidence.upload_status', 'completed')
-      .order('created_at', { referencedTable: 'evidence', ascending: false })
-      .order('id', { referencedTable: 'evidence', ascending: false })
-      .limit(1, { referencedTable: 'evidence' })
-      .maybeSingle();
+    const { data: complaint, error: queryError } = await query.maybeSingle();
     if (queryError) throw queryError;
     if (!complaint) return { data: null, error: null };
 
@@ -279,14 +255,96 @@ export async function fetchAdminComplaintDetails(identifier) {
       }
     }
 
-    const { evidence, ...details } = complaint;
+    // Fetch Status History (with audit columns: previous_status, public_description, internal_note)
+    const { data: statusHistory, error: historyErr } = await supabase
+      .from('complaint_status_history')
+      .select(`
+        id,
+        status,
+        previous_status,
+        title,
+        public_description,
+        internal_note,
+        notes,
+        created_at,
+        actor:profiles!actor_id (
+          full_name,
+          role
+        )
+      `)
+      .eq('complaint_id', complaint.id)
+      .order('created_at', { ascending: false });
+
+    if (historyErr) {
+      console.warn('[adminService] Error fetching status history:', historyErr);
+    }
+
+    // Fetch Resolution Evidence Metadata if available
+    let resolutionEvidence = null;
+    try {
+      const { data: evidenceData } = await supabase
+        .from('complaint_resolution_evidence')
+        .select(`
+          id,
+          storage_path,
+          file_size_bytes,
+          mime_type,
+          created_at,
+          uploader:profiles!uploaded_by (
+            full_name
+          )
+        `)
+        .eq('complaint_id', complaint.id)
+        .maybeSingle();
+
+      resolutionEvidence = evidenceData || null;
+    } catch (evidenceErr) {
+      console.warn('[adminService] Error fetching resolution evidence:', evidenceErr);
+    }
+
+    // Fetch Assignment Audit Timeline
+    const { data: assignmentAudit, error: auditErr } = await supabase
+      .from('complaint_assignment_audit')
+      .select(`
+        id,
+        prev_priority,
+        new_priority,
+        prev_sla_deadline,
+        new_sla_deadline,
+        created_at,
+        actor:profiles!actor_id (
+          full_name,
+          role
+        ),
+        prev_department:departments!prev_department_id (
+          name
+        ),
+        new_department:departments!new_department_id (
+          name
+        ),
+        prev_officer:officers!prev_officer_id (
+          official_name
+        ),
+        new_officer:officers!new_officer_id (
+          official_name
+        )
+      `)
+      .eq('complaint_id', complaint.id)
+      .order('created_at', { ascending: false });
+
+    if (auditErr) {
+      console.warn('[adminService] Error fetching assignment audit:', auditErr);
+    }
+
     return {
       data: {
-        ...details,
+        ...complaint,
         signedImageUrl,
         signedCompletionUrl,
         isOverdue: isComplaintOverdue(complaint),
-        resolutionEvidence: evidence?.[0] || null,
+        statusHistory: statusHistory || [],
+        assignmentAudit: assignmentAudit || [],
+        resolutionEvidence,
       },
       error: null,
     };
@@ -340,33 +398,50 @@ export async function assignComplaintAdmin({
 /**
  * Fetches all municipal departments with officer and complaint counts.
  */
-export async function fetchAdminDepartments({ includeCounts = true } = {}) {
+export async function fetchAdminDepartments() {
   try {
-    const fields = 'id, name, code, description, default_sla_hours, contact_email, is_active, created_at';
-    let query = supabase.from('departments');
-    if (includeCounts) {
-      query = query.select(`${fields},
-        allStaff:officers!department_id(count), activeStaff:officers!department_id(count),
-        allCases:complaints!department_id(count), openCases:complaints!department_id(count)
+    const { data, error } = await supabase
+      .from('departments')
+      .select(`
+        id,
+        name,
+        code,
+        description,
+        default_sla_hours,
+        contact_email,
+        is_active,
+        created_at,
+        officers:officers (
+          id,
+          is_active
+        ),
+        complaints:complaints (
+          id,
+          status
+        )
       `)
-        .eq('activeStaff.is_active', true)
-        .in('openCases.status', ['submitted', 'under_review', 'in_progress']);
-    } else {
-      query = query.select(fields);
-    }
-    const { data, error } = await query.order('name', { ascending: true });
+      .order('name', { ascending: true });
+
     if (error) throw error;
 
-    const departments = includeCounts
-      ? (data || []).map(({ allStaff, activeStaff, allCases, openCases, ...dept }) => ({
-          ...dept,
-          totalOfficers: allStaff[0]?.count ?? 0,
-          activeOfficers: activeStaff[0]?.count ?? 0,
-          totalComplaints: allCases[0]?.count ?? 0,
-          activeComplaints: openCases[0]?.count ?? 0,
-        }))
-      : data || [];
-    return { data: departments, error: null };
+    const formatted = (data || []).map((dept) => {
+      const activeOfficers = (dept.officers || []).filter((o) => o.is_active).length;
+      const totalOfficers = (dept.officers || []).length;
+      const totalComplaints = (dept.complaints || []).length;
+      const activeComplaints = (dept.complaints || []).filter(
+        (c) => c.status !== 'resolved' && c.status !== 'rejected'
+      ).length;
+
+      return {
+        ...dept,
+        activeOfficers,
+        totalOfficers,
+        totalComplaints,
+        activeComplaints,
+      };
+    });
+
+    return { data: formatted, error: null };
   } catch (err) {
     console.error('[adminService] fetchAdminDepartments error:', err);
     return { data: [], error: err };

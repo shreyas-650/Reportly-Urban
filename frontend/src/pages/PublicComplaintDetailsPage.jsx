@@ -229,7 +229,7 @@ export default function PublicComplaintDetailsPage() {
           <article className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
             <div className="bg-slate-900 text-white px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-300">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
                   Public Civic Record
                 </span>
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
@@ -244,7 +244,7 @@ export default function PublicComplaintDetailsPage() {
             <div className="p-6 sm:p-8 space-y-6">
               {/* Plain-language Status Explanation */}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
+                <AlertCircle className="w-5 h-5 text-teal-700 shrink-0 mt-0.5" />
                 <div>
                   <h2 className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
                     Current Public Status
@@ -333,7 +333,7 @@ export default function PublicComplaintDetailsPage() {
 
                 <Link
                   to={backToExplorerPath}
-                  className="text-xs font-semibold text-blue-700 hover:text-blue-800 underline"
+                  className="text-xs font-semibold text-teal-700 hover:text-teal-800 underline"
                 >
                   Browse more public complaints
                 </Link>

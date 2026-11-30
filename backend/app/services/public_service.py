@@ -116,24 +116,6 @@ async def _call_public_rpc(
     )
 
 
-async def get_public_dashboard() -> Dict[str, Any]:
-    async def _load() -> Dict[str, Any]:
-        data = await _call_public_rpc("public_accountability_dashboard")
-        if not (
-            isinstance(data, dict)
-            and isinstance(data.get("stats"), dict)
-            and isinstance(data.get("wards"), list)
-            and isinstance(data.get("departments"), list)
-        ):
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Public accountability service returned an unexpected response.",
-            )
-        return data
-
-    return await public_cache.get_or_load("dashboard", STATS_CACHE_TTL_SECONDS, _load)
-
-
 async def get_public_dashboard_stats() -> Dict[str, Any]:
     async def _load() -> Dict[str, Any]:
         data = await _call_public_rpc("public_dashboard_stats")

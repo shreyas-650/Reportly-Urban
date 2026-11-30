@@ -518,8 +518,7 @@ describe('Navbar Role Links & AuthContext Tab-Refocus Stability', () => {
       </MemoryRouter>
     );
     await waitFor(() => {
-      expect(screen.getByRole('link', { name: /^Report an Issue$/i })).toBeTruthy();
-      expect(screen.getByRole('link', { name: /^Start a report$/i })).toBeTruthy();
+      expect(screen.getAllByText(/Report an Issue/i).length).toBeGreaterThanOrEqual(2);
     });
     expect(screen.getByText(/File Custom Report/i)).toBeTruthy();
     guestView.unmount();
@@ -540,8 +539,7 @@ describe('Navbar Role Links & AuthContext Tab-Refocus Stability', () => {
       </MemoryRouter>
     );
     await waitFor(() => {
-      expect(screen.getByRole('link', { name: /^Report an Issue$/i })).toBeTruthy();
-      expect(screen.getByRole('link', { name: /^Start a report$/i })).toBeTruthy();
+      expect(screen.getAllByText(/Report an Issue/i).length).toBeGreaterThanOrEqual(2);
     });
     citView.unmount();
 
@@ -565,11 +563,11 @@ describe('Navbar Role Links & AuthContext Tab-Refocus Stability', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByRole('heading', { name: /Spot an issue\? Pin it here\./i })).toBeTruthy();
+        expect(screen.getByText(/Your City\. Your Voice\./i)).toBeTruthy();
       });
 
       expect(screen.queryByRole('button', { name: /^Report$/i })).toBeNull();
-      expect(screen.queryByRole('link', { name: /^Start a report$/i })).toBeNull();
+      expect(screen.queryByText(/Report an Issue Now/i)).toBeNull();
       expect(screen.queryByRole('link', { name: /Report an Issue/i })).toBeNull();
       expect(screen.queryByText(/File Custom Report/i)).toBeNull();
       expect(screen.queryByRole('link', { name: /Citizen Dashboard/i })).toBeNull();

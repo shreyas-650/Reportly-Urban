@@ -197,23 +197,23 @@ export default function PublicMapPage() {
     <div className="min-h-screen bg-slate-50 py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Header */}
-        <div className="workspace-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-teal-300">
               <MapPin className="w-3.5 h-3.5" />
               <span>Area-Level Civic Map</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Public Issue Map
             </h1>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-300">
               Explore approximate locations of non-rejected civic reports. Click any marker group to view reports in that area.
             </p>
           </div>
 
           <Link
             to={listLinkUrl}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-300 transition-colors shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-300 transition-colors shrink-0 self-start sm:self-auto"
           >
             <List className="w-4 h-4" />
             <span>View as list</span>
@@ -321,7 +321,7 @@ export default function PublicMapPage() {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-xs font-semibold text-blue-700 hover:text-blue-800 underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded cursor-pointer"
+                className="text-xs font-semibold text-teal-700 hover:text-teal-800 underline focus:outline-none focus:ring-2 focus:ring-teal-500 rounded cursor-pointer"
               >
                 Clear filters
               </button>
@@ -439,7 +439,7 @@ export default function PublicMapPage() {
                 </div>
                 <Link
                   to={listLinkUrl}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 underline"
                 >
                   <span>Open full Explorer with these filters</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -454,7 +454,7 @@ export default function PublicMapPage() {
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
                           {getCategoryLabel(pt.category)}
                         </span>
                         <StatusBadge status={pt.status} size="sm" />
@@ -476,7 +476,7 @@ export default function PublicMapPage() {
                       <Link
                         to={`/issues/${encodeURIComponent(pt.public_reference)}`}
                         state={{ fromSearch: filterQueryString }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1 shrink-0"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 rounded px-2 py-1 shrink-0"
                       >
                         <span>View details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export default function PublicMapPage() {
                   )}
                   <Link
                     to={listLinkUrl}
-                    className="text-xs font-semibold text-blue-700 hover:text-blue-800 underline ml-auto"
+                    className="text-xs font-semibold text-teal-700 hover:text-teal-800 underline ml-auto"
                   >
                     View all matching reports in Explorer
                   </Link>

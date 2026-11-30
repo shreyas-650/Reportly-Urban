@@ -14,7 +14,9 @@ import {
 import StatisticsCard from '../components/dashboard/StatisticsCard';
 import Button from '../components/common/Button';
 import {
-  fetchPublicDashboard,
+  fetchPublicDepartmentStats,
+  fetchPublicStats,
+  fetchPublicWardStats,
   formatResolutionDuration,
   formatResolutionRate,
   formatSuppressedValue,
@@ -41,12 +43,16 @@ export default function AccountabilityDashboardPage() {
     setError('');
 
     try {
-      const dashboard = await fetchPublicDashboard({ signal: controller.signal });
+      const [statsData, wardData, deptData] = await Promise.all([
+        fetchPublicStats({ signal: controller.signal }),
+        fetchPublicWardStats({ signal: controller.signal }),
+        fetchPublicDepartmentStats({ signal: controller.signal }),
+      ]);
 
       if (!controller.signal.aborted) {
-        setStats(dashboard.stats);
-        setWards(dashboard.wards);
-        setDepartments(dashboard.departments);
+        setStats(statsData);
+        setWards(Array.isArray(wardData) ? wardData : []);
+        setDepartments(Array.isArray(deptData) ? deptData : []);
       }
     } catch (err) {
       if (err.name === 'AbortError') return;
@@ -103,25 +109,26 @@ export default function AccountabilityDashboardPage() {
     <div className="min-h-screen bg-slate-50 py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header */}
-        <div className="workspace-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-teal-300">
               <BarChart3 className="w-3.5 h-3.5" />
               <span>Citywide Transparency Ledger</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Public Accountability Dashboard
             </h1>
-            <p className="text-sm text-slate-600 max-w-2xl">
+            <p className="text-sm text-slate-300 max-w-2xl">
               Live civic service metrics across wards and municipal departments. Aggregated directly from verified complaint records with privacy protections for small groups.
             </p>
           </div>
           <div className="shrink-0">
             <Button
-              variant="primary"
+              variant="secondary"
               size="sm"
               onClick={loadDashboard}
               disabled={loading}
+              className="bg-slate-800 text-white border-slate-700 hover:bg-slate-700"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               <span>{loading ? 'Refreshing...' : 'Refresh Metrics'}</span>
@@ -249,7 +256,7 @@ export default function AccountabilityDashboardPage() {
               <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-blue-600" />
+                    <MapPin className="w-5 h-5 text-teal-600" />
                     <h2
                       id="ward-analytics-heading"
                       className="text-lg font-bold text-slate-900"

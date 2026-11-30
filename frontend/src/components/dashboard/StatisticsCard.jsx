@@ -34,9 +34,9 @@ export default function StatisticsCard({
   const scheme = colorMap[colorScheme] || colorMap.blue;
 
   return (
-    <div className="stats-card min-w-0 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:shadow-sm transition-shadow">
+    <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-sm font-semibold text-slate-600">
+        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
           {title}
         </span>
         {Icon && (
@@ -46,7 +46,7 @@ export default function StatisticsCard({
         )}
       </div>
 
-      <div className="flex flex-wrap items-baseline gap-2">
+      <div className="flex items-baseline gap-2">
         <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           {value}
         </span>
@@ -58,7 +58,7 @@ export default function StatisticsCard({
       </div>
 
       {subtitle && (
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-xs text-slate-500">
           {subtitle}
         </p>
       )}

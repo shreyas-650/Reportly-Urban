@@ -45,7 +45,7 @@ export default function AdminOverviewPage() {
     return (
       <div className="space-y-6 animate-pulse">
         <div className="h-8 bg-slate-200 rounded w-1/3 mb-2" />
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {[...Array(7)].map((_, i) => (
             <div key={i} className="h-24 bg-slate-200 rounded-xl" />
           ))}
@@ -131,13 +131,13 @@ export default function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="workspace-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Municipal overview
+            Municipal Administrative Dashboard
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Review complaints, deadlines, and department workloads.
+            Real-time urban grievance intelligence, service level agreement monitoring, and department workload.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -158,7 +158,7 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Primary KPI Status Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         {statCards.map((card, idx) => {
           const Icon = card.icon;
           return (

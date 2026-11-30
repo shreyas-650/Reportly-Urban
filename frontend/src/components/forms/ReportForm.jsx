@@ -685,9 +685,165 @@ export default function ReportForm({ onStartFresh } = {}) {
 
       <div className="space-y-6">
         <div>
-          <div className="text-sm font-semibold text-slate-800 mb-1.5">
-            Attach Photograph <span className="text-rose-500">*</span>
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+            Issue Title <span className="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            disabled={isSubmitting || isFormLocked}
+            value={formData.title}
+            onChange={(e) => handleFieldChange('title', e.target.value)}
+            placeholder="e.g., Deep pothole causing skidding near Metro Gate 3"
+            className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
+              errors.title ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
+            } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
+          />
+          {errors.title && (
+            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" /> {errors.title}
+            </p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+              Civic Category <span className="text-rose-500">*</span>
+            </label>
+            <select
+              disabled={isSubmitting || isFormLocked}
+              value={formData.category}
+              onChange={(e) => handleFieldChange('category', e.target.value)}
+              className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer ${
+                errors.category ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
+              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
+            >
+              <option value="">Select Category</option>
+              {ISSUE_CATEGORIES.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+            {errors.category && (
+              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" /> {errors.category}
+              </p>
+            )}
           </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+              Municipal Ward / Area <span className="text-rose-500">*</span>
+            </label>
+            <select
+              disabled={isSubmitting || isFormLocked}
+              value={formData.ward}
+              onChange={(e) => handleFieldChange('ward', e.target.value)}
+              className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer ${
+                errors.ward ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
+              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
+            >
+              <option value="">Select Ward</option>
+              {WARDS.map((w) => (
+                <option key={w} value={w}>
+                  {w}
+                </option>
+              ))}
+            </select>
+            {errors.ward && (
+              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" /> {errors.ward}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-800 mb-1">
+            Pin Location on Map (Optional GPS / Search)
+          </label>
+          <p className="text-xs text-slate-500 mb-2.5">
+            Pin the issue on the interactive map or use GPS detection to record precise coordinates for field workers.
+          </p>
+          <div className="mb-4">
+            <LocationPickerMap
+              coordinates={
+                formData.latitude != null && formData.longitude != null
+                  ? { latitude: formData.latitude, longitude: formData.longitude }
+                  : null
+              }
+              initialAddress={formData.location}
+              disabled={isSubmitting || isFormLocked}
+              onLocationSelect={({ latitude, longitude, address }) => {
+                setFormData((prev) => ({
+                  ...prev,
+                  latitude,
+                  longitude,
+                  location: prev.location.trim() ? prev.location : (address || prev.location),
+                }));
+                setErrors((prev) => ({
+                  ...prev,
+                  coordinates: null,
+                  ...(address && !formData.location.trim() ? { location: null } : {}),
+                }));
+              }}
+            />
+            {errors.coordinates && (
+              <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" /> {errors.coordinates}
+              </p>
+            )}
+          </div>
+
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+            Exact Location or Landmark <span className="text-rose-500">*</span>
+          </label>
+          <div className="relative">
+            <MapPin className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+            <input
+              type="text"
+              disabled={isSubmitting || isFormLocked}
+              value={formData.location}
+              onChange={(e) => handleFieldChange('location', e.target.value)}
+              placeholder="e.g., 4th Cross Road, opposite Community Hall"
+              className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
+                errors.location ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
+              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
+            />
+          </div>
+          {errors.location && (
+            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" /> {errors.location}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+            Detailed Description <span className="text-rose-500">*</span>
+          </label>
+          <textarea
+            rows={4}
+            disabled={isSubmitting || isFormLocked}
+            value={formData.description}
+            onChange={(e) => handleFieldChange('description', e.target.value)}
+            placeholder="Describe the severity, how long this issue has persisted, and any safety hazards..."
+            className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
+              errors.description ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
+            } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
+          />
+          {errors.description && (
+            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" /> {errors.description}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
+            Attach Photograph <span className="text-rose-500">*</span>
+          </label>
 
           {formData.imagePreview || (isFormLocked && uploadedStoragePath) ? (
             <div className="space-y-3">
@@ -935,7 +1091,7 @@ export default function ReportForm({ onStartFresh } = {}) {
             </div>
           ) : (
             <label
-              className={`relative focus-within:ring-2 focus-within:ring-blue-500 border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/30 rounded-xl p-6 flex flex-col items-center justify-center transition-colors ${
+              className={`border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/30 rounded-xl p-6 flex flex-col items-center justify-center transition-colors ${
                 isFormLocked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
               }`}
             >
@@ -949,172 +1105,13 @@ export default function ReportForm({ onStartFresh } = {}) {
                 disabled={isSubmitting || isFormLocked}
                 accept="image/jpeg,image/png,image/webp"
                 onChange={handleImageChange}
-                aria-label="Attach photograph"
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+                className="hidden"
               />
             </label>
           )}
           {errors.image && (
             <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
               <AlertCircle className="w-3.5 h-3.5" /> {errors.image}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="report-title" className="block text-sm font-semibold text-slate-800 mb-1.5">
-            Issue Title <span className="text-rose-500">*</span>
-          </label>
-          <input
-            id="report-title"
-            type="text"
-            disabled={isSubmitting || isFormLocked}
-            value={formData.title}
-            onChange={(e) => handleFieldChange('title', e.target.value)}
-            placeholder="e.g., Deep pothole causing skidding near Metro Gate 3"
-            className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
-              errors.title ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
-            } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
-          />
-          {errors.title && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5" /> {errors.title}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="report-description" className="block text-sm font-semibold text-slate-800 mb-1.5">
-            Detailed Description <span className="text-rose-500">*</span>
-          </label>
-          <textarea
-            id="report-description"
-            rows={4}
-            disabled={isSubmitting || isFormLocked}
-            value={formData.description}
-            onChange={(e) => handleFieldChange('description', e.target.value)}
-            placeholder="Describe the severity, how long this issue has persisted, and any safety hazards..."
-            className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
-              errors.description ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
-            } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
-          />
-          {errors.description && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5" /> {errors.description}
-            </p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Civic Category <span className="text-rose-500">*</span>
-            </label>
-            <select
-              disabled={isSubmitting || isFormLocked}
-              value={formData.category}
-              onChange={(e) => handleFieldChange('category', e.target.value)}
-              className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer ${
-                errors.category ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
-              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
-            >
-              <option value="">Select Category</option>
-              {ISSUE_CATEGORIES.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-            {errors.category && (
-              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" /> {errors.category}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Municipal Ward / Area <span className="text-rose-500">*</span>
-            </label>
-            <select
-              disabled={isSubmitting || isFormLocked}
-              value={formData.ward}
-              onChange={(e) => handleFieldChange('ward', e.target.value)}
-              className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer ${
-                errors.ward ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
-              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
-            >
-              <option value="">Select Ward</option>
-              {WARDS.map((w) => (
-                <option key={w} value={w}>
-                  {w}
-                </option>
-              ))}
-            </select>
-            {errors.ward && (
-              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" /> {errors.ward}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-semibold text-slate-800 mb-1">
-            Pin Location on Map (Optional GPS / Search)
-          </label>
-          <p className="text-xs text-slate-500 mb-2.5">
-            Pin the issue on the interactive map or use GPS detection to record precise coordinates for field workers.
-          </p>
-          <div className="mb-4">
-            <LocationPickerMap
-              coordinates={
-                formData.latitude != null && formData.longitude != null
-                  ? { latitude: formData.latitude, longitude: formData.longitude }
-                  : null
-              }
-              initialAddress={formData.location}
-              disabled={isSubmitting || isFormLocked}
-              onLocationSelect={({ latitude, longitude, address }) => {
-                setFormData((prev) => ({
-                  ...prev,
-                  latitude,
-                  longitude,
-                  location: prev.location.trim() ? prev.location : (address || prev.location),
-                }));
-                setErrors((prev) => ({
-                  ...prev,
-                  coordinates: null,
-                  ...(address && !formData.location.trim() ? { location: null } : {}),
-                }));
-              }}
-            />
-            {errors.coordinates && (
-              <p className="mt-1.5 text-xs text-rose-500 flex items-center gap-1">
-                <AlertCircle className="w-3.5 h-3.5" /> {errors.coordinates}
-              </p>
-            )}
-          </div>
-
-          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-            Exact Location or Landmark <span className="text-rose-500">*</span>
-          </label>
-          <div className="relative">
-            <MapPin className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              disabled={isSubmitting || isFormLocked}
-              value={formData.location}
-              onChange={(e) => handleFieldChange('location', e.target.value)}
-              placeholder="e.g., 4th Cross Road, opposite Community Hall"
-              className={`w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all ${
-                errors.location ? 'border-rose-400 bg-rose-50/20' : 'border-slate-200'
-              } ${isFormLocked ? 'bg-slate-50 text-slate-500 cursor-not-allowed' : ''}`}
-            />
-          </div>
-          {errors.location && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3.5 h-3.5" /> {errors.location}
             </p>
           )}
         </div>

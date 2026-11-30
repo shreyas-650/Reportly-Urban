@@ -208,7 +208,7 @@ export default function AdminEscalationsPage({ api = null }) {
 
   return (
     <div className="space-y-6">
-      <div className="workspace-heading flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2.5">
             <ShieldAlert className="w-6 h-6 text-teal-600" />

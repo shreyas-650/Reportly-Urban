@@ -211,16 +211,16 @@ export default function ExploreIssuesPage() {
     <div className="min-h-screen bg-slate-50 py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Header */}
-        <div className="workspace-heading flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-teal-300">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Public Civic Explorer</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Public Complaint Explorer
             </h1>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-300">
               Browse non-rejected municipal issues by category, status, and ward, or open a record directly using its public reference.
             </p>
           </div>
@@ -229,11 +229,11 @@ export default function ExploreIssuesPage() {
           <form
             onSubmit={handleReferenceLookup}
             noValidate
-            className="w-full lg:w-[430px] bg-white/80 border border-slate-200 rounded-xl p-3.5 space-y-2"
+            className="w-full lg:w-[430px] bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 space-y-2"
           >
             <label
               htmlFor="reference-lookup"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-semibold text-slate-200"
             >
               Look up by public reference
             </label>
@@ -251,12 +251,12 @@ export default function ExploreIssuesPage() {
                   placeholder="Paste reference UUID..."
                   aria-invalid={Boolean(referenceError)}
                   aria-describedby={referenceError ? 'reference-lookup-error' : undefined}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-white border border-slate-300 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-slate-900 border border-slate-600 text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400"
                 />
               </div>
               <button
                 type="submit"
-                className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300 shrink-0 cursor-pointer"
+                className="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-300 shrink-0 cursor-pointer"
               >
                 Open Record
               </button>
@@ -265,7 +265,7 @@ export default function ExploreIssuesPage() {
               <p
                 id="reference-lookup-error"
                 role="alert"
-                className="text-[11px] text-rose-700 font-medium"
+                className="text-[11px] text-rose-300 font-medium"
               >
                 {referenceError}
               </p>
@@ -383,14 +383,14 @@ export default function ExploreIssuesPage() {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="text-xs font-semibold text-blue-700 hover:text-blue-800 underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded cursor-pointer"
+                  className="text-xs font-semibold text-teal-700 hover:text-teal-800 underline focus:outline-none focus:ring-2 focus:ring-teal-500 rounded cursor-pointer"
                 >
                   Clear filters
                 </button>
               )}
               <Link
                 to={viewOnMapUrl}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-blue-700 underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-teal-700 underline focus:outline-none focus:ring-2 focus:ring-teal-500 rounded"
               >
                 <MapPin className="w-3.5 h-3.5" />
                 <span>View on map</span>
@@ -468,7 +468,7 @@ export default function ExploreIssuesPage() {
             )}
           </div>
         ) : (
-          <div className="explorer-results">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {items.map((item) => (
               <IssueCard
                 key={item.public_reference}
