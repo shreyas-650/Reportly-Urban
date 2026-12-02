@@ -92,6 +92,24 @@ function revokeObjectUrlIfBlob(url) {
   }
 }
 
+function PhotoAnalysisPanel({ collapsed, children }) {
+  return (
+    <div
+      inert={collapsed ? '' : undefined}
+      aria-hidden={collapsed || undefined}
+      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+        collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+      }`}
+    >
+      <div className="min-h-0 overflow-hidden">
+        <div className="rounded-xl border border-blue-200/80 bg-blue-50/40 p-4 space-y-3">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ReportForm({ onStartFresh } = {}) {
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
@@ -145,6 +163,8 @@ export default function ReportForm({ onStartFresh } = {}) {
   const [aiResult, setAiResult] = useState(null);
   const [aiError, setAiError] = useState(null);
   const [overwriteConfirm, setOverwriteConfirm] = useState(null);
+  const [suggestionsApplied, setSuggestionsApplied] = useState(false);
+  const titleInputRef = useRef(null);
 
   // Revoke any blob preview object URL on unmount to prevent memory leaks
   const latestImagePreviewRef = useRef(formData.imagePreview);
@@ -245,6 +265,7 @@ export default function ReportForm({ onStartFresh } = {}) {
       }
 
       setSelectedFile(file);
+      setSuggestionsApplied(false);
       setUploadedStoragePath(null);
 
       const reader = new FileReader();
@@ -304,6 +325,14 @@ export default function ReportForm({ onStartFresh } = {}) {
     }
   };
 
+  const applyAllSuggestions = ({ category, title, description }) => {
+    setFormData((prev) => ({ ...prev, category, title, description }));
+    setErrors((prev) => ({ ...prev, category: null, title: null, description: null }));
+    setOverwriteConfirm(null);
+    setSuggestionsApplied(true);
+    titleInputRef.current?.focus({ preventScroll: true });
+  };
+
   const handleApplyAll = (suggestions) => {
     if (!suggestions) return;
     const hasExistingText =
@@ -314,27 +343,15 @@ export default function ReportForm({ onStartFresh } = {}) {
     if (hasExistingText) {
       setOverwriteConfirm({ field: 'all', suggestions });
     } else {
-      setFormData((prev) => ({
-        ...prev,
-        category: suggestions.category,
-        title: suggestions.title,
-        description: suggestions.description,
-      }));
-      setErrors((prev) => ({ ...prev, category: null, title: null, description: null }));
+      applyAllSuggestions(suggestions);
     }
   };
 
   const confirmOverwrite = () => {
     if (!overwriteConfirm) return;
     if (overwriteConfirm.field === 'all') {
-      const s = overwriteConfirm.suggestions;
-      setFormData((prev) => ({
-        ...prev,
-        category: s.category,
-        title: s.title,
-        description: s.description,
-      }));
-      setErrors((prev) => ({ ...prev, category: null, title: null, description: null }));
+      applyAllSuggestions(overwriteConfirm.suggestions);
+      return;
     } else {
       setFormData((prev) => ({
         ...prev,
@@ -726,7 +743,7 @@ export default function ReportForm({ onStartFresh } = {}) {
 
               {/* Phase 5: AI Problem Detection Trigger & Output Panel */}
               {!isFormLocked && selectedFile && (
-                <div className="rounded-xl border border-blue-200/80 bg-blue-50/40 p-4 space-y-3">
+                <PhotoAnalysisPanel collapsed={suggestionsApplied}>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-2xs shrink-0">
@@ -930,7 +947,7 @@ export default function ReportForm({ onStartFresh } = {}) {
                       </div>
                     </div>
                   )}
-                </div>
+                </PhotoAnalysisPanel>
               )}
             </div>
           ) : (
@@ -965,6 +982,7 @@ export default function ReportForm({ onStartFresh } = {}) {
             Issue Title <span className="text-rose-500">*</span>
           </label>
           <input
+            ref={titleInputRef}
             type="text"
             disabled={isSubmitting || isFormLocked}
             value={formData.title}
